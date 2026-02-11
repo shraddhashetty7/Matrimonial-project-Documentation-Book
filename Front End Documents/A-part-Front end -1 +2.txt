@@ -1,0 +1,1147 @@
+﻿A - Part – Front end 
+
+
+1-Chapter ➜ Basics
+                    ➡️app 🌸Html 🌸CSS 🌸TS
+                    ➡️app 🌸config 🌸routes
+                    ➡️index.html
+                    ➡️main.ts
+                    ➡️style.css
+
+
+2-Chapter ➜ ➡️Landing page   🌸Html 🌸CSS 🌸TS
+                      ➡️Congratulation page🌸Html 🌸CSS 🌸TS
+                      ➡️Login page  🌸Html 🌸CSS 🌸TS
+                      ➡️ Sign up page  🌸Html 🌸CSS 🌸TS
+➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖
+3-Chapter ➜ Register 🌸Html 🌸CSS 🌸TS
+4-Chapter ➜ next-step 🌸Html 🌸CSS 🌸TS
+5-Chapter ➜Education-career 🌸Html 🌸CSS 🌸TS
+➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖
+6-Chapter ➜ Family information 🌸Html 🌸CSS 🌸TS
+7-Chapter ➜ life style 🌸Html 🌸CSS 🌸TS
+8-Chapter ➜ Astrology 🌸Html 🌸CSS 🌸TS
+➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖
+9-Chapter ➜ My-expectation 🌸Html 🌸CSS 🌸TS
+10-Chapter ➜ Upload-Photos 🌸Html 🌸CSS 🌸TS
+11-Chapter ➜ Verify 🌸Html 🌸CSS 🌸TS
+
+
+
+
+
+
+12-Chapter ➜ Payments 🌸Html 🌸CSS 🌸TS
+1-Chapter ➜ Basics
+                    ➡️app 🌸Html 🌸CSS 🌸TS
+                    ➡️app 🌸config 🌸routes
+                    ➡️index.html
+                    ➡️main.ts
+                    ➡️style.css
+➡️app 🌸Html 🌸CSS 🌸TS
+
+
+<header class="app-header">
+  <div class="logo-container">
+    <img src="assets/logo.png" alt="Logo" class="logo" />
+  </div>
+
+
+  <nav class="navbar">
+  <a routerLink="/landing" routerLinkActive="active">Home</a>
+  <a routerLink="/next-step" routerLinkActive="active">Register</a>
+  <a routerLink="/education-career" routerLinkActive="active">Education & Career</a>
+  <a routerLink="/family-information" routerLinkActive="active">Family</a>
+  <a routerLink="/lifestyle" routerLinkActive="active">Lifestyle</a>
+  
+  <a routerLink="/astrological-information" routerLinkActive="active">Astrology</a>
+  <a routerLink="/my-expectations" routerLinkActive="active">My Expectations</a>
+  <a routerLink="/upload-photos" routerLinkActive="active">Upload Photos</a> <!-- ✅ New -->
+  <a routerLink="/verify" routerLinkActive="active">Verify</a>
+  <a routerLink="/payment" routerLinkActive="active">Payment</a>
+</nav>
+
+
+</header>
+
+
+
+
+<!-- 🌼 Floating WhatsApp & Call Buttons -->
+<div class="floating-buttons">
+  <!-- WhatsApp Chat -->
+  <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="floating-btn whatsapp">
+    <img src="assets/whatapp.jpg" alt="Chat on WhatsApp">
+  </a>
+
+
+  <!-- Direct Call -->
+  <a href="tel:+91XXXXXXXXXX" class="floating-btn call">
+    <img src="assets/call.jpg" alt="Call Now">
+  </a>
+</div>
+
+
+
+
+
+
+<!-- Router outlet where your pages load -->
+<router-outlet></router-outlet>
+
+
+🌸CSS
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0d6631;
+  height: 120px; /* fixed height */
+  padding: 0 30px; /* horizontal padding only */
+  color: #fff;
+}
+
+
+.logo-container .logo {
+  height: 100px;
+  margin-left: -25px; /* 👈 shift logo slightly left */
+}
+
+
+
+
+.navbar {
+  display: flex;
+  gap: 1rem;
+  background: #2e7d32;
+  padding: 1rem;
+  position: relative; /* required for offset movement */
+  left: -35px;        /* 👈 move navbar slightly left */
+}
+
+
+
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+
+.navbar a:hover,
+.navbar a.active {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+
+/* 🌼 Floating Chat & Call Buttons */
+.floating-buttons {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+
+
+.floating-btn {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.floating-btn img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+.floating-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* WhatsApp - green */
+.floating-btn.whatsapp {
+  background: #25d366;
+}
+
+
+/* Call - blue */
+.floating-btn.call {
+  background: #0078d4;
+}
+
+
+/* Responsive (Mobile View) */
+@media (max-width: 768px) {
+  .floating-buttons {
+    bottom: 15px;
+    right: 15px;
+  }
+  .floating-btn {
+    width: 50px;
+    height: 50px;
+  }
+  .floating-btn img {
+    width: 28px;
+    height: 28px;
+  }
+}
+ 🌸TS
+import { Component } from '@angular/core';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
+  templateUrl: './app.component.html',   // ✅ use external HTML file
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'Matrimonial-App';
+}
+
+
+
+
+➡️app 🌸config 
+import { ApplicationConfig, provideZoneChangeDetection, importProvidersFrom } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+
+
+// Angular Material
+import { provideAnimations } from '@angular/platform-browser/animations';
+import { MatStepperModule } from '@angular/material/stepper';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZoneChangeDetection({ eventCoalescing: true }),
+    provideRouter(routes),
+
+
+    // ✅ Needed for Angular Material
+    provideAnimations(),
+    importProvidersFrom(MatStepperModule, MatButtonModule, MatIconModule),
+  ]
+};
+🌸routes
+import { NextStepComponent } from './components/next-step/next-step.component';
+import { EducationCareerComponent } from './components/education-career/education-career.component';
+import { FamilyInformationComponent } from './components/family-information/family-information.component';
+import { LifestyleComponent } from './components/lifestyle/lifestyle.component';
+import { AstrologicalInformationComponent } from './components/astrological-information/astrological-information.component';
+import { MyExpectationsComponent } from './components/my-expectations/my-expectations.component';
+import { UploadPhotosComponent } from './components/upload-photos/upload-photos.component';
+import { VerifyNumberProfileComponent } from './components/verify-number-profile/verify-number-profile.component';
+import { CongratulationsComponent } from './congratulations/congratulations.component';
+import { PaymentComponent } from './components/payment/payment.component';
+
+
+
+
+
+
+
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'landing', pathMatch: 'full' },
+  { path: 'landing', component: LandingComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'signup', component: SignupComponent },
+  { path: 'next-step', component: NextStepComponent },
+  { path: 'education-career', component: EducationCareerComponent },
+  { path: 'family-information', component: FamilyInformationComponent },
+  { path: 'lifestyle', component: LifestyleComponent },
+  { path: 'astrological-information', component: AstrologicalInformationComponent },
+  { path: 'my-expectations', component: MyExpectationsComponent },
+  { path: 'upload-photos', component: UploadPhotosComponent },
+  { path: 'verify', component: VerifyNumberProfileComponent },
+  { path: 'congratulations', component: CongratulationsComponent },
+  { path: 'payment', component: PaymentComponent },
+
+
+ // ✅ ADD THIS ROUTE
+
+
+  { path: '**', redirectTo: 'landing' }
+];
+             ➡️index.html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CoastalJodi</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="mat-typography">
+  <app-root></app-root>
+</body>
+</html>
+                    ➡️main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';
+
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient()   // ✅ REQUIRED
+  ]
+}).catch(err => console.error(err));
+                    ➡️style.css
+header {
+  background: #fff;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+  width:100%;
+  margin-right: -2px; /* 👈 moves navbar slightly to the left */
+}
+
+
+.page-content {
+  margin-top: 25px;
+  padding: 20px;
+}
+
+
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* 🚫 Hide horizontal scroll */
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+
+2-Chapter ➜ ➡️Landing page   🌸Html 🌸CSS 🌸TS
+                      ➡️Congratulation page🌸Html 🌸CSS 🌸TS
+                      ➡️Login page  🌸Html 🌸CSS 🌸TS
+                      ➡️ Sign up page  🌸Html 🌸CSS 🌸TS
+
+
+➡️Landing page   🌸Html 
+<section class="landing-container">
+  <div class="right-cards">
+
+
+    <div class="top-right-buttons">
+      <button class="signup-btn" routerLink="/signup">Sign Up</button>
+      <button class="login-btn" routerLink="/login">Login</button>
+    </div>
+<!-- 🔹 Register Card (Preview / small form) -->
+    <app-register class="register-card"></app-register>
+    <div class="welcome-card">
+      <h1>Welcome to Coastal Jodi</h1>
+      <p>Find your perfect match here.</p>
+    </div>
+
+
+  </div>
+</section>
+🌸CSS
+/* 🌅 Landing Page Container */
+.landing-container {
+  min-height: 100vh;
+  width: 100%;
+  background: url('/assets/bg.jpeg') no-repeat center center / cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  position: relative;
+}
+
+
+/* 🧭 Wrapper for All Cards */
+.right-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 25px;
+  width: 100%;
+}
+
+
+/* 🟢 Shared Card Style */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 30px;
+  border-radius: 20px;
+  width: 400px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* 💛 Welcome Card */
+.welcome-card {
+  background: linear-gradient(145deg, #fff9c8, #fff3b8);
+  padding: 35px 30px;
+  border-radius: 20px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12),
+              0 4px 10px rgba(255, 255, 255, 0.25) inset;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+
+/* ✨ Light Animation */
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-25deg);
+  transition: 0.8s;
+}
+
+
+.welcome-card:hover::before {
+  left: 125%;
+}
+
+
+/* 🖋️ Welcome Text */
+.welcome-card h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ff8c42;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+
+.welcome-card p {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+
+/* 💫 Hover Effect */
+.welcome-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  background: linear-gradient(135deg, #fff5a3, #ffef85);
+}
+
+
+/* 🌈 Fancy Top-Right Buttons */
+.top-right-buttons {
+  position: absolute;
+  top: 25px;
+  right: 90px;
+  display: flex;
+  gap: 15px;
+  z-index: 10;
+}
+
+
+.top-right-buttons button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* 🩵 Sign Up Button */
+.signup-btn {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+
+.signup-btn:hover {
+  background: linear-gradient(135deg, #8e2de2, #4a00e0);
+  box-shadow: 0 0 15px rgba(111, 66, 193, 0.7);
+  transform: translateY(-2px);
+}
+
+
+/* 🧡 Login Button */
+.login-btn {
+  background: linear-gradient(135deg, #ff9966, #ff5e62);
+}
+
+
+.login-btn:hover {
+  background: linear-gradient(135deg, #ff6a88, #ff99ac);
+  box-shadow: 0 0 15px rgba(255, 120, 120, 0.7);
+  transform: translateY(-2px);
+}
+
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .right-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+  .card,
+  .welcome-card {
+    width: 90%;
+  }
+
+
+  .top-right-buttons {
+    top: 15px;
+    right: 20px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+
+  .top-right-buttons button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+ 🌸TS
+import { Component } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';  // ✅ Router + RouterLink
+import { RegisterComponent } from '../register/register.component';  // ✅ Register component
+
+
+@Component({
+  selector: 'app-landing',
+  standalone: true,
+  imports: [RouterLink, RegisterComponent],  // ✅ include both
+  templateUrl: './landing.component.html',
+  styleUrls: ['./landing.component.css']
+})
+export class LandingComponent {
+
+
+  constructor(private router: Router) {}
+
+
+  goToSignup() {
+    this.router.navigate(['/signup']);
+  }
+
+
+  goToLogin() {
+    this.router.navigate(['/login']);
+  }
+}
+
+
+
+
+                      ➡️Congratulation page
+🌸Html
+import { Component } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';  // ✅ Router + RouterLink
+import { RegisterComponent } from '../register/register.component';  // ✅ Register component
+
+
+<div class="congrats-wrap">
+  <div class="congrats-card">
+    <!-- Confetti Layer -->
+    <div class="sparkles"></div>
+
+
+    <div class="congrats-body">
+      <!-- Celebratory Icon -->
+      <div class="icon-circle">🎉</div>
+
+
+      <h1 class="congrats-title">Congratulations!</h1>
+      <p class="congrats-sub">Your profile has been successfully created.</p>
+
+
+      <!-- Countdown -->
+      <div class="countdown-row">
+        <span class="count-text">Redirecting in</span>
+        <span class="count-number">{{ secondsLeft }}</span>
+        <span class="count-text">seconds...</span>
+      </div>
+
+
+      <!-- Progress Bar -->
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="progressPercent"></div>
+      </div>
+
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="btn skip-btn" (click)="goToPayment()">Go to Payment</button>
+        <button class="btn secondary-btn" (click)="goHome()">Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 🌸CSS 
+:host {
+  display: block;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 10% 10%, #ffefba 0%, transparent 8%),
+              linear-gradient(135deg, #7b61ff 0%, #4dd0e1 50%, #6ee7b7 100%);
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  padding: 48px 20px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* Card */
+.congrats-card {
+  width: 100%;
+  max-width: 720px;
+  border-radius: 20px;
+  box-shadow: 0 18px 50px rgba(11, 14, 33, 0.25);
+  background: rgba(255, 255, 255, 0.96);
+  position: relative;
+  overflow: hidden;
+  padding: 40px 36px;
+}
+
+
+/* Sparkles overlay */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.2) 0 2px, transparent 2px),
+                    radial-gradient(circle at 85% 60%, rgba(255, 255, 255, 0.15) 0 2px, transparent 2px);
+  mix-blend-mode: overlay;
+}
+.sparkles::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.25), transparent);
+  opacity: 0.8;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(6px); }
+}
+
+
+/* Center Content */
+.congrats-body {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Icon */
+.icon-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  background: linear-gradient(135deg, #fff8e6, #fff);
+  box-shadow: 0 8px 24px rgba(123, 97, 255, 0.2);
+  margin: 0 auto 20px;
+}
+
+
+/* Titles */
+.congrats-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0b1021;
+  margin-bottom: 8px;
+}
+.congrats-sub {
+  color: #475569;
+  font-size: 1rem;
+  margin-bottom: 22px;
+}
+
+
+/* Countdown */
+.countdown-row {
+  display: inline-flex;
+  gap: 10px;
+  align-items: baseline;
+  background: rgba(11, 16, 33, 0.04);
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(11, 16, 33, 0.06);
+  margin-bottom: 16px;
+}
+.count-text { color: #6b7280; font-size: 0.95rem; }
+.count-number {
+  font-weight: 700;
+  font-size: 1.45rem;
+  color: #0b1221;
+  min-width: 42px;
+  text-align: center;
+}
+
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(153, 170, 226, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7b61ff 0%, #4dd0e1 40%, #6ee7b7 100%);
+  transition: width 0.3s linear;
+}
+
+
+/* Buttons */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.btn {
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  min-width: 160px;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+
+.skip-btn {
+  background: linear-gradient(90deg, #7b61ff, #4dd0e1);
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(79, 70, 229, 0.16);
+}
+.skip-btn:hover { transform: translateY(-3px); }
+
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid rgba(11, 16, 33, 0.08);
+  color: #0b1221;
+}
+.secondary-btn:hover {
+  background: rgba(11, 16, 33, 0.04);
+  box-shadow: 0 8px 20px rgba(11, 16, 33, 0.06);
+}
+
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1000;
+}
+.confetti {
+  position: absolute;
+  top: -10px;
+  background: var(--color);
+  border-radius: 2px;
+  opacity: 0.9;
+  animation: confetti-fall 2.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+
+/* Responsive */
+@media (max-width: 520px) {
+  .congrats-card { padding: 22px; border-radius: 16px; }
+  .congrats-title { font-size: 1.6rem; }
+  .icon-circle { width: 72px; height: 72px; font-size: 32px; }
+  .count-number { font-size: 1.05rem; }
+  .btn { min-width: 130px; padding: 10px 14px; }
+}
+🌸TS
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router } from '@angular/router';
+
+
+@Component({
+  selector: 'app-congratulations',
+  templateUrl: './congratulations.component.html',
+  styleUrls: ['./congratulations.component.css']
+})
+export class CongratulationsComponent implements OnInit, OnDestroy {
+  secondsLeft = 5;  // ⏱ adjust this number for countdown duration
+  progressPercent = 0;
+  intervalRef: any;
+
+
+  constructor(private router: Router) {}
+
+
+  ngOnInit(): void {
+    this.startCountdown();
+  }
+
+
+  startCountdown(): void {
+    const total = this.secondsLeft;
+    const startTime = Date.now();
+
+
+    this.intervalRef = setInterval(() => {
+      const elapsed = (Date.now() - startTime) / 1000;
+      const remaining = Math.max(total - elapsed, 0);
+      this.secondsLeft = Math.ceil(remaining);
+      this.progressPercent = ((total - remaining) / total) * 100;
+
+
+      if (remaining <= 0) {
+        clearInterval(this.intervalRef);
+        this.goHome(); // redirect automatically
+      }
+    }, 100);
+  }
+
+
+  goToPayment(): void {
+    this.router.navigate(['/payment']);
+  }
+
+
+  goHome(): void {
+    this.router.navigate(['/home']);
+  }
+
+
+  ngOnDestroy(): void {
+    if (this.intervalRef) clearInterval(this.intervalRef);
+  }
+}
+
+
+
+
+                      ➡️Login page  
+🌸Html 
+<div class="auth-container">
+  <h2>Login</h2>
+
+
+  <form>
+    <input type="email" placeholder="Email Address" required />
+    <input type="password" placeholder="Password" required />
+    <button type="submit" class="primary-btn">Login</button>
+
+
+    <div class="divider">OR</div>
+
+
+    <button type="button" class="google-btn">Login with Google</button>
+  </form>
+  <p>
+    New user?
+    <a routerLink="/signup">Create an account</a>
+  </p>
+</div>
+🌸CSS 
+.auth-container {
+  max-width: 400px;
+  margin: 80px auto;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  text-align: center;
+  animation: fadeIn 0.8s ease;
+}
+
+
+.auth-container h2 {
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+
+.auth-container input {
+  padding: 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+
+.auth-container input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+}
+
+
+.primary-btn {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+
+.primary-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #de7f53, #ff9f43);
+}
+
+
+.divider {
+  margin: 15px 0;
+  color: #999;
+  font-size: 14px;
+  position: relative;
+}
+
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 45%;
+  height: 1px;
+  background: #ccc;
+}
+
+
+.divider::before {
+  left: 0;
+}
+
+
+.divider::after {
+  right: 0;
+}
+
+
+.google-btn {
+  background: #fff;
+  color: #555;
+  border: 1.5px solid #ddd;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+.google-btn:hover {
+  background: #f1f1f1;
+  transform: scale(1.03);
+}
+
+
+p {
+  margin-top: 15px;
+  color: #555;
+}
+
+
+p a {
+  color: #2575fc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+
+p a:hover {
+  text-decoration: underline;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+🌸TS
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, NgForm } from '@angular/forms';
+
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.css']
+})
+export class LoginComponent {
+  loginMethod: 'password' | 'google' = 'password';
+  email = '';
+  password = '';
+
+
+  // 🔹 Regular login
+  onLogin(form: NgForm) {
+    if (form.invalid) {
+      alert('Please fill in all required fields correctly.');
+      return;
+    }
+
+
+    console.log('Login with Email:', this.email);
+    alert('Logged in successfully!');
+  }
+
+
+  // 🔹 Google login
+  onGoogleLogin() {
+    console.log('Google Login Clicked');
+    alert('Google login clicked!');
+  }
+}
+                      ➡️ Sign up page  
+🌸Html 
+<div class="auth-container">
+  <h2>Sign Up</h2>
+
+
+  <form>
+    <input type="text" placeholder="First Name" required />
+    <input type="text" placeholder="Surname" required />
+    <input type="date" placeholder="Date of Birth" required />
+    <input type="tel" placeholder="Mobile Number" required />
+    <input type="password" placeholder="Password" required />
+    <button type="submit" class="primary-btn">Create Account</button>
+
+
+    <div class="divider">OR</div>
+
+
+    <button type="button" class="google-btn">Sign Up with Google</button>
+  </form>
+  <!-- 🔹 Add this below form -->
+  <p>
+    Already a member?
+    <a routerLink="/login">Login here</a>
+  </p>
+</div>
+🌸CSS 
+<div class="auth-container">
+  <h2>Sign Up</h2>
+
+
+  <form>
+    <input type="text" placeholder="First Name" required />
+    <input type="text" placeholder="Surname" required />
+    <input type="date" placeholder="Date of Birth" required />
+    <input type="tel" placeholder="Mobile Number" required />
+    <input type="password" placeholder="Password" required />
+    <button type="submit" class="primary-btn">Create Account</button>
+
+
+    <div class="divider">OR</div>
+
+
+    <button type="button" class="google-btn">Sign Up with Google</button>
+  </form>
+  <!-- 🔹 Add this below form -->
+  <p>
+    Already a member?
+    <a routerLink="/login">Login here</a>
+  </p>
+</div>
+🌸TS
+import { Component } from '@angular/core';
+
+
+@Component({
+  selector: 'app-signup',
+  imports: [],
+  templateUrl: './signup.component.html',
+  styleUrl: './signup.component.css'
+})
+export class SignupComponent {
+
+
+}

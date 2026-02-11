@@ -1,0 +1,1008 @@
+﻿18 - Chapter Life style 🌸Dto 🌸Entity 🌸Controller
+19 - Chapter Astrology 🌸Dto 🌸Entity 🌸Controller
+20 - Chapter My-expectation 🌸Dto 🌸Entity 🌸Controller
+21 - Chapter payment 🌸Dto 🌸Entity 🌸Controller
+22 - Chapter Uploads 🌸Dto 🌸Entity 🌸Controller
+23 - Chapter Verify 🌸Dto 🌸Entity 🌸Controller
+24 - Chapter Payments 🌸Dto 🌸Entity 🌸Controller
+
+
+18 - Chapter Life style 🌸Dto 
+🌸Entity 
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+
+namespace MatrimonyAPI.Models
+{
+    public class LifestyleInfo
+    {
+        [Key]
+        public int LifestyleID { get; set; }
+
+
+        [Required]
+        [ForeignKey("Register")]
+        public int UserID { get; set; }
+
+
+        // Physical Attributes
+        [MaxLength(10)]
+        public string? Height { get; set; }
+
+
+        [MaxLength(10)]
+        public string? Weight { get; set; }
+
+
+        [MaxLength(50)]
+        public string? Diet { get; set; }
+
+
+        [MaxLength(50)]
+        public string? Complexion { get; set; }
+
+
+        [MaxLength(50)]
+        public string? Physique { get; set; }
+
+
+        // 🔹 MATCH ANGULAR
+        [MaxLength(10)]
+        public string? Disability { get; set; }
+
+
+        // Lifestyle Habits
+        [MaxLength(50)]
+        public string? Smoke { get; set; }
+
+
+        [MaxLength(50)]
+        public string? Drink { get; set; }
+
+
+        // Navigation Property
+        public Register? Register { get; set; }
+    }
+}
+🌸Controller
+using Microsoft.AspNetCore.Mvc;
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models;
+using Microsoft.EntityFrameworkCore;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class LifestyleController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+
+
+        public LifestyleController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+
+        // ================= CREATE =================
+        [HttpPost]
+        public async Task<IActionResult> Create(LifestyleInfo model)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+
+            await _context.LifestyleInfo.AddAsync(model);
+            await _context.SaveChangesAsync();
+
+
+            return Ok(model);
+        }
+
+
+        // ================= GET BY USER =================
+        [HttpGet("{userId}")]
+        public async Task<IActionResult> GetByUser(int userId)
+        {
+            var data = await _context.LifestyleInfo
+                .FirstOrDefaultAsync(x => x.UserID == userId);
+
+
+            if (data == null)
+                return NotFound();
+
+
+            return Ok(data);
+        }
+
+
+        // ================= UPDATE =================
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, LifestyleInfo model)
+        {
+            // 🔒 SAFE FIX (no impact on other modules)
+            if (id != model.LifestyleID)
+                return BadRequest("LifestyleID mismatch");
+
+
+            var existing = await _context.LifestyleInfo.FindAsync(id);
+            if (existing == null)
+                return NotFound();
+
+
+            existing.Height = model.Height;
+            existing.Weight = model.Weight;
+            existing.Diet = model.Diet;
+            existing.Complexion = model.Complexion;
+            existing.Physique = model.Physique;
+            existing.Disability = model.Disability;
+            existing.Smoke = model.Smoke;
+            existing.Drink = model.Drink;
+
+
+            await _context.SaveChangesAsync();
+            return Ok(existing);
+        }
+
+
+        // ================= DELETE =================
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var data = await _context.LifestyleInfo.FindAsync(id);
+            if (data == null)
+                return NotFound();
+
+
+            _context.LifestyleInfo.Remove(data);
+            await _context.SaveChangesAsync();
+
+
+            return Ok("Deleted Successfully");
+        }
+    }
+}
+19 - Chapter Astrology 🌸Dto 🌸Entity
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+
+namespace MatrimonyAPI.Models
+{
+    [Table("AstrologyInfo")]
+    public class AstrologyInfo
+    {
+        [Key]
+        public int AstrologyID { get; set; }
+
+
+        [Required]
+        public int UserID { get; set; }
+
+
+        [StringLength(50)]
+        public string? Raasi { get; set; }
+
+
+        [StringLength(50)]
+        public string? Nakshatra { get; set; }
+
+
+        [Required]
+        public DateTime DateOfBirth { get; set; }
+
+
+        public TimeSpan? TimeOfBirth { get; set; }
+
+
+        [StringLength(100)]
+        public string? PlaceOfBirth { get; set; }
+
+
+        [ForeignKey(nameof(UserID))]
+        public Register? Register { get; set; }
+    }
+}
+ 🌸Controller
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AstrologyInfoController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+
+
+        public AstrologyInfoController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+
+        // GET: api/AstrologyInfo
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<AstrologyInfo>>> GetAstrologyInfos()
+        {
+            return await _context.AstrologyInfo.ToListAsync();
+        }
+
+
+        // GET: api/AstrologyInfo/5
+        [HttpGet("{id}")]
+        public async Task<ActionResult<AstrologyInfo>> GetAstrologyInfo(int id)
+        {
+            var astrologyInfo = await _context.AstrologyInfo.FindAsync(id);
+
+
+            if (astrologyInfo == null)
+            {
+                return NotFound();
+            }
+
+
+            return astrologyInfo;
+        }
+
+
+        // GET: api/AstrologyInfo/User/3
+        [HttpGet("User/{userId}")]
+        public async Task<ActionResult<AstrologyInfo>> GetByUserId(int userId)
+        {
+            var astrologyInfo = await _context.AstrologyInfo
+                .FirstOrDefaultAsync(a => a.UserID == userId);
+
+
+            if (astrologyInfo == null)
+            {
+                return NotFound();
+            }
+
+
+            return astrologyInfo;
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult<AstrologyInfo>> PostAstrologyInfo(AstrologyInfo astrologyInfo)
+        {
+            var exists = await _context.AstrologyInfo
+                .AnyAsync(a => a.UserID == astrologyInfo.UserID);
+
+
+            if (exists)
+            {
+                return BadRequest("Astrology information already exists for this user.");
+            }
+
+
+            _context.AstrologyInfo.Add(astrologyInfo);
+            await _context.SaveChangesAsync();
+
+
+            return CreatedAtAction(nameof(GetAstrologyInfo),
+                new { id = astrologyInfo.AstrologyID },
+                astrologyInfo);
+        }
+
+
+        // PUT: api/AstrologyInfo/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> PutAstrologyInfo(int id, AstrologyInfo astrologyInfo)
+        {
+            if (id != astrologyInfo.AstrologyID)
+            {
+                return BadRequest("ID mismatch");
+            }
+
+
+            _context.Entry(astrologyInfo).State = EntityState.Modified;
+
+
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!AstrologyInfoExists(id))
+                {
+                    return NotFound();
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+
+            return NoContent();
+        }
+
+
+        // DELETE: api/AstrologyInfo/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteAstrologyInfo(int id)
+        {
+            var astrologyInfo = await _context.AstrologyInfo.FindAsync(id);
+            if (astrologyInfo == null)
+            {
+                return NotFound();
+            }
+
+
+            _context.AstrologyInfo.Remove(astrologyInfo);
+            await _context.SaveChangesAsync();
+
+
+            return NoContent();
+        }
+
+
+        private bool AstrologyInfoExists(int id)
+        {
+            return _context.AstrologyInfo.Any(e => e.AstrologyID == id);
+        }
+    }
+}
+20 - Chapter My-expectation 
+🌸Dto 
+🌸Entity
+ using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+
+namespace MatrimonyAPI.Models
+{
+    public class Expectations
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int ExpectationID { get; set; }
+
+
+        [Required]
+        public int UserID { get; set; }
+
+
+        public int? AgeFrom { get; set; }
+        public int? AgeTo { get; set; }
+
+
+        [Column(TypeName = "decimal(10,2)")]
+        public decimal? SalaryFrom { get; set; }
+
+
+        [Column(TypeName = "decimal(10,2)")]
+        public decimal? SalaryTo { get; set; }
+
+
+        [MaxLength(100)]
+        public string? MaritalStatus { get; set; }
+
+
+        [MaxLength(200)]
+        public string? ExpectedLanguages { get; set; }
+
+
+        [MaxLength(300)]
+        public string? Regions { get; set; }
+
+
+        [MaxLength(300)]
+        public string? Professions { get; set; }
+
+
+        [MaxLength(200)]
+        public string? Castes { get; set; }
+
+
+        [MaxLength(10)]
+        public string? HeightFrom { get; set; }
+
+
+        [MaxLength(10)]
+        public string? HeightTo { get; set; }
+
+
+        public string? Opinion { get; set; }
+
+
+        [ForeignKey("UserID")]
+        public Register? Register { get; set; }
+    }
+}
+🌸Controller
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ExpectationsController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+
+
+        public ExpectationsController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+
+        // GET: api/Expectations
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var list = await _context.Expectations.ToListAsync();
+            return Ok(list);
+        }
+
+
+        // GET: api/Expectations/5
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var expectation = await _context.Expectations.FindAsync(id);
+
+
+            if (expectation == null)
+                return NotFound();
+
+
+            return Ok(expectation);
+        }
+
+
+        // ⭐ NEW: GET BY USERID → api/Expectations/user/20
+        [HttpGet("user/{userId}")]
+        public async Task<IActionResult> GetByUserId(int userId)
+        {
+            var data = await _context.Expectations
+                .FirstOrDefaultAsync(x => x.UserID == userId);
+
+
+            if (data == null)
+                return NotFound();
+
+
+            return Ok(data);
+        }
+
+
+        // POST: api/Expectations
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] Expectations model)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+
+            // 🔒 Prevent duplicate expectation per user
+            var exists = await _context.Expectations
+                .AnyAsync(x => x.UserID == model.UserID);
+
+
+            if (exists)
+                return BadRequest("Expectations already exist for this user");
+
+
+            await _context.Expectations.AddAsync(model);
+            await _context.SaveChangesAsync();
+
+
+            return Ok(new
+            {
+                expectationId = model.ExpectationID,
+                message = "Expectations saved successfully"
+            });
+        }
+
+
+
+
+        // PUT: api/Expectations/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] Expectations model)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+
+            var expectation = await _context.Expectations.FindAsync(id);
+
+
+            if (expectation == null)
+                return NotFound();
+
+
+            // ✅ Update fields safely (DO NOT overwrite IDs)
+            expectation.AgeFrom = model.AgeFrom;
+            expectation.AgeTo = model.AgeTo;
+            expectation.SalaryFrom = model.SalaryFrom;
+            expectation.SalaryTo = model.SalaryTo;
+            expectation.MaritalStatus = model.MaritalStatus;
+            expectation.ExpectedLanguages = model.ExpectedLanguages;
+            expectation.Regions = model.Regions;
+            expectation.Professions = model.Professions;
+            expectation.Castes = model.Castes;
+            expectation.HeightFrom = model.HeightFrom;
+            expectation.HeightTo = model.HeightTo;
+            expectation.Opinion = model.Opinion;
+
+
+            await _context.SaveChangesAsync();
+
+
+            return Ok(new
+            {
+                expectationId = expectation.ExpectationID,
+                message = "Expectations updated successfully"
+            });
+        }
+
+
+        // DELETE: api/Expectations/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var expectation = await _context.Expectations.FindAsync(id);
+
+
+            if (expectation == null)
+                return NotFound();
+
+
+            _context.Expectations.Remove(expectation);
+            await _context.SaveChangesAsync();
+
+
+            return Ok("Deleted successfully");
+        }
+    }
+}
+21 - Chapter Uploads 
+🌸Dto 
+namespace MatrimonyAPI.Models.DTOs
+{
+    public class VerifyDto
+    {
+        public int UserId { get; set; }
+        public string AadhaarNumber { get; set; } = string.Empty;
+        public string MobileNumber { get; set; } = string.Empty;
+        public string FullName { get; set; } = string.Empty;
+        public bool DeclarationAccepted { get; set; }
+    }
+}
+🌸Entity
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+
+public class UploadPhotos
+{
+    [Key]
+    public int PhotoId { get; set; }
+
+
+    [Required]
+    public int UserID { get; set; }          // FK to Register
+
+
+    [Required]
+    [MaxLength(200)]
+    public string PhotoPath { get; set; } = string.Empty; // Stored file path
+
+
+    public bool IsProfilePhoto { get; set; } = false;     // Optional flag
+
+
+    public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+
+
+    [ForeignKey("UserID")]
+    public Register? Register { get; set; }   // Navigation property
+} 
+🌸Controller
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class UploadPhotosController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+        private readonly IWebHostEnvironment _env;
+
+
+        public UploadPhotosController(AppDbContext context, IWebHostEnvironment env)
+        {
+            _context = context;
+            _env = env;
+        }
+
+
+        // ===============================
+        // UPLOAD PHOTOS (2–6 IMAGES)
+        // ===============================
+        [HttpPost("upload")]
+        [Consumes("multipart/form-data")]
+        [RequestSizeLimit(30 * 1024 * 1024)] // 6 × 5MB
+        public async Task<IActionResult> UploadPhotos([FromForm] UploadPhotoDto dto)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+
+            if (dto.Photos == null || dto.Photos.Count < 2 || dto.Photos.Count > 6)
+                return BadRequest("Please upload minimum 2 and maximum 6 photos.");
+
+
+            // 🔒 Check existing photo count
+            int existingCount = await _context.UploadPhotos
+                .CountAsync(p => p.UserID == dto.UserId);
+
+
+            if (existingCount + dto.Photos.Count > 6)
+                return BadRequest("Maximum 6 photos allowed per user.");
+
+
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+
+
+            // 📁 wwwroot/uploads/{userId}
+            var uploadFolder = Path.Combine(
+                _env.WebRootPath,
+                "uploads",
+                dto.UserId.ToString()
+            );
+
+
+            if (!Directory.Exists(uploadFolder))
+                Directory.CreateDirectory(uploadFolder);
+
+
+            var savedPhotos = new List<UploadPhotos>();
+
+
+            for (int i = 0; i < dto.Photos.Count; i++)
+            {
+                var file = dto.Photos[i];
+
+
+                if (file.Length == 0)
+                    return BadRequest("One of the files is empty.");
+
+
+                if (!file.ContentType.StartsWith("image/"))
+                    return BadRequest("Only image files are allowed.");
+
+
+                if (file.Length > 5 * 1024 * 1024)
+                    return BadRequest("Each image must be under 5MB.");
+
+
+                var extension = Path.GetExtension(file.FileName).ToLower();
+                if (!allowedExtensions.Contains(extension))
+                    return BadRequest("Only JPG, JPEG, PNG formats are allowed.");
+
+
+                var fileName = $"{Guid.NewGuid()}{extension}";
+                var filePath = Path.Combine(uploadFolder, fileName);
+
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await file.CopyToAsync(stream);
+                }
+
+
+                savedPhotos.Add(new UploadPhotos
+                {
+                    UserID = dto.UserId,
+                    PhotoPath = $"uploads/{dto.UserId}/{fileName}",
+                    IsProfilePhoto = (existingCount == 0 && i == 0), // 🔥 first ever photo
+                    CreatedDate = DateTime.UtcNow
+
+
+                });
+            }
+
+
+            _context.UploadPhotos.AddRange(savedPhotos);
+            await _context.SaveChangesAsync();
+
+
+            return Ok(new
+            {
+                message = "Photos uploaded successfully",
+                uploaded = savedPhotos.Count
+            });
+        }
+
+
+        // ===============================
+        // GET USER PHOTOS
+        // ===============================
+        [HttpGet("{userId}")]
+        public async Task<IActionResult> GetUserPhotos(int userId)
+        {
+            var photos = await _context.UploadPhotos
+                .Where(p => p.UserID == userId)
+                .OrderByDescending(p => p.IsProfilePhoto)
+                .ThenByDescending(p => p.CreatedDate)
+
+
+                .ToListAsync();
+
+
+            return Ok(photos);
+        }
+
+
+        // ===============================
+        // DELETE PHOTO
+        // ===============================
+        [HttpDelete("{photoId}")]
+        public async Task<IActionResult> DeletePhoto(int photoId)
+        {
+            var photo = await _context.UploadPhotos.FindAsync(photoId);
+            if (photo == null)
+                return NotFound();
+
+
+            var fullPath = Path.Combine(_env.WebRootPath, photo.PhotoPath);
+
+
+            if (System.IO.File.Exists(fullPath))
+                System.IO.File.Delete(fullPath);
+
+
+            _context.UploadPhotos.Remove(photo);
+            await _context.SaveChangesAsync();
+
+
+            return Ok(new { message = "Photo deleted successfully" });
+        }
+
+
+        // ===============================
+        // SET PROFILE PHOTO
+        // ===============================
+        [HttpPut("set-profile/{photoId}")]
+        public async Task<IActionResult> SetProfilePhoto(int photoId)
+        {
+            var photo = await _context.UploadPhotos.FindAsync(photoId);
+            if (photo == null)
+                return NotFound();
+
+
+            var userPhotos = await _context.UploadPhotos
+                .Where(p => p.UserID == photo.UserID)
+                .ToListAsync();
+
+
+            foreach (var p in userPhotos)
+                p.IsProfilePhoto = false;
+
+
+            photo.IsProfilePhoto = true;
+
+
+            await _context.SaveChangesAsync();
+
+
+            return Ok(new { message = "Profile photo updated" });
+        }
+    }
+}
+22 - Chapter Verify 
+🌸Dto
+ 🌸Entity 
+namespace MatrimonyAPI.Models.Entities
+{
+    public class Verify
+    {
+        public int Id { get; set; }          // Primary Key
+        public int UserId { get; set; }
+
+
+        public string AadhaarNumber { get; set; } = string.Empty;
+        public string MobileNumber { get; set; } = string.Empty;
+        public string FullName { get; set; } = string.Empty;
+
+
+        public bool DeclarationAccepted { get; set; }
+        public string VerificationStatus { get; set; } = "Pending";
+
+
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    }
+}
+
+
+🌸Controller
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models.Entities;
+using MatrimonyAPI.Models.DTOs;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class VerifyController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+
+
+        public VerifyController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+
+        // POST: api/Verify
+        [HttpPost]
+        public async Task<IActionResult> CreateVerification(VerifyDto dto)
+        {
+            if (!dto.DeclarationAccepted)
+                return BadRequest("Declaration must be accepted.");
+
+
+            var verify = new Verify
+            {
+                UserId = dto.UserId,
+                AadhaarNumber = dto.AadhaarNumber,
+                MobileNumber = dto.MobileNumber,
+                FullName = dto.FullName,
+                DeclarationAccepted = dto.DeclarationAccepted,
+                VerificationStatus = "Pending"
+            };
+
+
+            _context.Verifications.Add(verify);
+            await _context.SaveChangesAsync();
+
+
+            return Ok(new { message = "Verification submitted successfully" });
+        }
+
+
+        // GET: api/Verify/user/5
+        [HttpGet("user/{userId}")]
+        public async Task<ActionResult<Verify>> GetByUserId(int userId)
+        {
+            var result = await _context.Verifications
+                .FirstOrDefaultAsync(v => v.UserId == userId);
+
+
+            if (result == null)
+                return NotFound();
+
+
+            return Ok(result);
+        }
+
+
+        // GET: api/Verify
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Verify>>> GetAll()
+        {
+            return Ok(await _context.Verifications.ToListAsync());
+        }
+    }
+}
+23- Chapter Payments
+ 🌸Dto
+public class PaymentDto
+{
+    public int UserId { get; set; }
+    public decimal Amount { get; set; }
+
+
+    public required string PaymentMethod { get; set; }
+    public required string TransactionId { get; set; }
+}
+ 🌸Entity 
+public class PaymentDto
+{
+    public int UserId { get; set; }
+    public decimal Amount { get; set; }
+
+
+    public required string PaymentMethod { get; set; }
+    public required string TransactionId { get; set; }
+}
+🌸Controller
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models.DTOs;
+using MatrimonyAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class PaymentController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+
+
+        public PaymentController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+
+        // CREATE PAYMENT
+        [HttpPost]
+        public async Task<IActionResult> CreatePayment([FromBody] PaymentDto dto)
+        {
+            if (dto == null)
+                return BadRequest("Payment data is missing");
+
+
+            var payment = new Payment
+            {
+                UserId = dto.UserId,
+                Amount = dto.Amount,
+                PaymentMethod = dto.PaymentMethod,
+                TransactionId = dto.TransactionId,
+                PaymentStatus = "Success",
+                CreatedAt = DateTime.UtcNow
+            };
+
+
+            _context.Payments.Add(payment);
+            await _context.SaveChangesAsync();
+
+
+            return Ok(new { message = "Payment saved successfully" });
+        }
+
+
+        // GET ALL PAYMENTS
+        [HttpGet]
+        public async Task<IActionResult> GetAllPayments()
+        {
+            var payments = await _context.Payments.ToListAsync();
+            return Ok(payments);
+        }
+
+
+        // GET PAYMENTS BY USER
+        [HttpGet("user/{userId}")]
+        public async Task<IActionResult> GetPaymentsByUser(int userId)
+        {
+            var payments = await _context.Payments
+                .Where(p => p.UserId == userId)
+                .ToListAsync();
+
+
+            return Ok(payments);
+        }
+    }
+}

@@ -1,0 +1,2807 @@
+﻿9-Chapter ➜ My-expectation 🌸Html 🌸CSS 🌸TS
+10-Chapter ➜ Upload-Photos 🌸Html 🌸CSS 🌸TS
+11-Chapter ➜ Verify 🌸Html 🌸CSS 🌸TS
+12-Chapter ➜ Payments 🌸Html 🌸CSS 🌸TS
+
+
+9-Chapter ➜ My-expectation 
+🌸Html 
+<div class="expectations-container">
+  <!-- Left Image -->
+  <div class="image-section">
+    <img src="assets/my-expectations.jpg" alt="Couple" />
+  </div>
+
+
+  <!-- Right Form -->
+  <div class="form-section">
+    <h2>My Expectations</h2>
+
+
+    <!-- 🧍 Age Range -->
+    <label>Preferred Age Range</label>
+    <div class="range-group">
+      <input
+        type="number"
+        [(ngModel)]="ageFrom"
+        placeholder="From"
+        min="18"
+        class="range-input"
+      />
+      <span>to</span>
+      <input
+        type="number"
+        [(ngModel)]="ageTo"
+        placeholder="To"
+        min="18"
+        class="range-input"
+      />
+      <span>years</span>
+    </div>
+
+
+    <!-- 📏 Expected Height Range -->
+    <label>Expected Height Range (in feet)</label>
+    <div class="range-group">
+      <select [(ngModel)]="heightFrom" class="range-input" name="heightFrom" required>
+        <option value="" disabled selected>From</option>
+        <option *ngFor="let h of heightOptions" [value]="h">{{ h }}</option>
+      </select>
+      <span>to</span>
+      <select [(ngModel)]="heightTo" class="range-input" name="heightTo" required>
+        <option value="" disabled selected>To</option>
+        <option *ngFor="let h of heightOptions" [value]="h">{{ h }}</option>
+      </select>
+      <span>feet</span>
+    </div>
+
+
+    <!-- 💰 Salary Range -->
+    <label>Expected Salary Range (per annum)</label>
+    <div class="range-group">
+      <input
+        type="number"
+        [(ngModel)]="salaryFrom"
+        placeholder="From (₹)"
+        class="range-input"
+      />
+      <span>to</span>
+      <input
+        type="number"
+        [(ngModel)]="salaryTo"
+        placeholder="To (₹)"
+        class="range-input"
+      />
+    </div>
+
+
+    <!-- 💍 Marital Status -->
+    <label>Marital Status</label>
+    <div class="button-group">
+      <button
+        type="button"
+        *ngFor="let status of maritalStatusOptions"
+        [class.active]="isMaritalStatusSelected(status)"
+        (click)="toggleMaritalStatus(status)"
+      >
+        {{ status }}
+      </button>
+    </div>
+
+
+    <!-- 🗣️ Expected Languages Known -->
+    <div class="form-group">
+      <label>Expected Languages Known</label>
+      <div class="toggle-group">
+        <button
+          type="button"
+          *ngFor="let language of languageOptions"
+          (click)="toggleLanguage(language)"
+          [class.selected]="isLanguageSelected(language)"
+        >
+          {{ language }}
+        </button>
+      </div>
+    </div>
+
+
+    <!-- 🌍 Preferred Regions -->
+    <div class="section">
+      <h3>Preferred Regions</h3>
+      <div class="toggle-group">
+        <button
+          *ngFor="let region of regionOptions"
+          type="button"
+          [class.selected]="isRegionSelected(region)"
+          (click)="toggleRegion(region)"
+        >
+          {{ region }}
+        </button>
+      </div>
+    </div>
+
+
+    <!-- 🎓 Profession (Multi-select) -->
+    <label>Graduation / Profession</label>
+    <div class="toggle-group">
+      <button
+        *ngFor="let profession of professionOptions"
+        type="button"
+        [class.selected]="isProfessionSelected(profession)"
+        (click)="toggleProfession(profession)"
+      >
+        {{ profession }}
+      </button>
+    </div>
+
+
+    <!-- 🙏 Preferred Caste (Multi-select) -->
+<label>Preferred Caste</label>
+<div class="toggle-group">
+  <button
+    *ngFor="let caste of casteOptions"
+    type="button"
+    [class.selected]="isCasteSelected(caste)"
+    (click)="toggleCaste(caste)"
+  >
+    {{ caste }}
+  </button>
+</div>
+
+
+
+
+    <!-- 💬 Opinion -->
+    <label>Your Opinion / Description</label>
+    <textarea
+      [(ngModel)]="opinion"
+      placeholder="Write your thoughts here..."
+    ></textarea>
+
+
+    <!-- ========================= -->
+<!-- Buttons -->
+<!-- ========================= -->
+<div class="buttons">
+  <button
+    type="button"
+    class="back-btn"
+    (click)="goBack()"
+  >
+    ⬅️ Back
+  </button>
+
+
+  <button
+    type="button"
+    class="submit-btn"
+    (click)="submitVerification()"
+  >
+    Save & Continue ➡️
+  </button>
+
+
+  <button
+    type="button"
+    class="skip-btn"
+    (click)="skipAndContinue()"
+  >
+    Skip & Continue ➡️
+  </button>
+</div>
+
+
+
+
+
+
+🌸CSS 
+/* ================================
+   💠 MAIN CONTAINER
+================================ */
+.expectations-container {
+  display: flex;
+  gap: 2rem;
+  margin: 2rem auto;
+  align-items: flex-start;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #f9f9ff, #f2f7ff);
+  padding: 40px 5%;
+  border-radius: 12px;
+  flex-direction: row-reverse; /* ✅ Image on right */
+  color: #0078d4;
+}
+
+
+/* 🖼️ LEFT IMAGE */
+.image-section img {
+  width: 700px;
+  height: 550px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* 📋 FORM SECTION */
+.form-section {
+  flex: 1;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  color: #0078d4;
+}
+
+
+/* ================================
+   🏷️ FORM ELEMENTS
+================================ */
+.form-section h2 {
+  color: #0078d4;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+}
+
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #0078d4;
+}
+
+
+select,
+textarea,
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+select:focus,
+textarea:focus,
+input:focus {
+  border-color: #4826cf;
+  box-shadow: 0 0 6px rgba(72, 38, 207, 0.2);
+  outline: none;
+}
+
+
+/* ================================
+   🔢 RANGE INPUTS (AGE, SALARY)
+================================ */
+.range-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0.5rem;
+  margin-bottom: 15px;
+  color: #0078d4;
+}
+
+
+.range-input {
+  width: 120px;
+  padding: 8px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+
+.range-input:focus {
+  border-color: #3b3b98;
+  box-shadow: 0 0 6px rgba(59, 59, 152, 0.2);
+}
+
+
+/* ================================
+   🧾 MULTI-SELECT DROPDOWNS
+================================ */
+select[multiple] {
+  height: 130px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1.5px solid #ccc;
+  background-color: #fafafa;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+
+select[multiple]:focus {
+  border-color: #3b3b98;
+  box-shadow: 0 0 6px rgba(59, 59, 152, 0.2);
+}
+
+
+.hint {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 0.3rem;
+  display: block;
+}
+
+
+/* ================================
+   ✅ TEXTAREA
+================================ */
+textarea {
+  height: 100px;
+  resize: none;
+}
+
+
+/* ================================
+   🔘 MULTI-SELECT TOGGLE BUTTONS
+================================ */
+.button-group,
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+
+.button-group button,
+.toggle-group button {
+  padding: 10px 20px;
+  border: 2px solid #0078d4;
+  border-radius: 25px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  color: #0078d4;
+  transition: all 0.3s ease;
+}
+
+
+.button-group button.active,
+.toggle-group button.selected {
+  background: linear-gradient(135deg, #0078d4, #00b8a9);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 120, 212, 0.3);
+}
+
+
+.button-group button:hover,
+.toggle-group button:hover {
+  transform: translateY(-2px);
+}
+
+
+/* ================================
+   ☑️ CHECKBOX MULTI-SELECT (Regions / Languages)
+================================ */
+.checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 20px;
+  margin-top: 10px;
+}
+
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  background: #f9fbff;
+  padding: 8px 12px;
+  border: 1px solid #dce6f2;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+
+.checkbox-item:hover {
+  background: #eef6ff;
+  border-color: #0078d4;
+}
+
+
+.checkbox-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  accent-color: #0078d4;
+  cursor: pointer;
+}
+
+
+/* ================================
+   🌈 FORM ACTION BUTTONS
+================================ */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  gap: 15px;
+}
+
+
+/* Main Buttons */
+.submit-btn,
+.skip-btn,
+.back-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: 12px 28px;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 5px 15px rgba(0, 120, 212, 0.25);
+}
+
+
+/* ✅ Submit Button */
+.submit-btn {
+  background: linear-gradient(135deg, #00b894, #2ecc71);
+}
+
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #1dd1a1, #10ac84);
+  box-shadow: 0 10px 25px rgba(0, 184, 148, 0.5);
+  transform: translateY(-3px) scale(1.05);
+}
+
+
+/* 🔹 Back Button */
+.back-btn {
+  width: 180px !important;
+  font-size: 15px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+
+.back-btn:hover {
+  background: linear-gradient(135deg, #de7f53, #ff9f43);
+  box-shadow: 0 10px 25px rgba(255, 159, 67, 0.4);
+  transform: translateY(-2px);
+}
+
+
+/* 🌼 Skip Button */
+.skip-btn {
+  background: linear-gradient(135deg, #f4b400, #ffe082);
+  color: #000;
+}
+
+
+.skip-btn:hover {
+  background: linear-gradient(135deg, #ffd54f, #fff176);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(244, 180, 0, 0.4);
+}
+
+
+/* ✨ Shine Effect */
+.submit-btn::after,
+.back-btn::after,
+.skip-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease-in-out;
+}
+
+
+.submit-btn:hover::after,
+.back-btn:hover::after,
+.skip-btn:hover::after {
+  left: 100%;
+}
+
+
+/* ================================
+   📱 RESPONSIVE
+================================ */
+@media (max-width: 992px) {
+  .expectations-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+  .image-section img {
+    width: 100%;
+    height: auto;
+  }
+
+
+  .form-section {
+    width: 100%;
+  }
+
+
+  .checkbox-group {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+  .toggle-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+
+.toggle-group button {
+  padding: 10px 18px;
+  border: 2px solid #0078d4;
+  border-radius: 25px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  color: #0078d4;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+
+.toggle-group button.selected {
+  background: linear-gradient(135deg, #0078d4, #00b8a9);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 120, 212, 0.3);
+}
+
+
+.toggle-group button:hover {
+  transform: translateY(-2px);
+}
+
+
+}
+
+
+🌸TS
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+
+
+@Component({
+  selector: 'app-my-expectations',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './my-expectations.component.html',
+  styleUrls: ['./my-expectations.component.css']
+})
+export class MyExpectationsComponent {
+skipAndContinue() {
+throw new Error('Method not implemented.');
+}
+submitVerification() {
+throw new Error('Method not implemented.');
+}
+goToUploadPhotos() {
+throw new Error('Method not implemented.');
+}
+
+
+  // 🔗 API URL
+  private apiUrl = 'https://localhost:7011/api/Expectations';
+
+
+  // 🆔 Logged-in user id (example)
+  userId: number = 1;
+
+
+  constructor(
+    private router: Router,
+    private http: HttpClient
+  ) {}
+
+
+  // 💬 Opinion
+  opinion: string = '';
+
+
+  // 💍 Marital Status
+  maritalStatusOptions: string[] = [
+    'Single',
+    'Married',
+    'Divorced',
+    'Widow / Widower'
+  ];
+  selectedMaritalStatus: string[] = [];
+
+
+  toggleMaritalStatus(status: string) {
+    const index = this.selectedMaritalStatus.indexOf(status);
+    index === -1
+      ? this.selectedMaritalStatus.push(status)
+      : this.selectedMaritalStatus.splice(index, 1);
+  }
+
+
+  isMaritalStatusSelected(status: string): boolean {
+    return this.selectedMaritalStatus.includes(status);
+  }
+
+
+  // 🗣️ Languages
+  expectedLanguages: string[] = [];
+  languageOptions: string[] = [
+    'Kannada',
+    'Tulu',
+    'Kundapura Kannada',
+    'English',
+    'Hindi'
+  ];
+
+
+  toggleLanguage(language: string) {
+    const index = this.expectedLanguages.indexOf(language);
+    index === -1
+      ? this.expectedLanguages.push(language)
+      : this.expectedLanguages.splice(index, 1);
+  }
+
+
+  isLanguageSelected(language: string): boolean {
+    return this.expectedLanguages.includes(language);
+  }
+
+
+  // 🌍 Regions
+  selectedRegions: string[] = [];
+  regionOptions: string[] = [
+    'Udupi', 'Kundapura', 'Mangalore', 'Bangalore',
+    'Other parts of Karnataka', 'Mumbai', 'Pune', 'Goa',
+    'Other states of India',
+    'Gulf Countries (UAE, Qatar, Oman, etc.)',
+    'Europe Countries',
+    'USA / Canada',
+    'Australia / New Zealand',
+    'Other Foreign Countries'
+  ];
+
+
+  toggleRegion(region: string) {
+    const index = this.selectedRegions.indexOf(region);
+    index === -1
+      ? this.selectedRegions.push(region)
+      : this.selectedRegions.splice(index, 1);
+  }
+
+
+  isRegionSelected(region: string): boolean {
+    return this.selectedRegions.includes(region);
+  }
+
+
+  // 🎓 Professions
+  selectedProfessions: string[] = [];
+  professionOptions: string[] = [
+    'Engineer', 'Doctor', 'Teacher / Professor', 'Medical Sector',
+    'Business', 'Lawyer', 'Artist', 'Government Employee',
+    'Private Sector Employee', 'IT / Software Professional',
+    'Banking / Finance Professional',
+    'Chartered Accountant / Auditor',
+    'Architect',
+    'Civil Services (IAS / IPS / IFS)',
+    'Defence Services',
+    'Scientist / Researcher',
+    'Pharmacist',
+    'Fashion Designer',
+    'Journalist / Writer',
+    'Social Worker / NGO',
+    'Agriculture / Farming',
+    'Self-Employed / Freelancer',
+    'Student',
+    'Not Working',
+    'Other'
+  ];
+
+
+  toggleProfession(profession: string) {
+    const index = this.selectedProfessions.indexOf(profession);
+    index === -1
+      ? this.selectedProfessions.push(profession)
+      : this.selectedProfessions.splice(index, 1);
+  }
+
+
+  isProfessionSelected(profession: string): boolean {
+    return this.selectedProfessions.includes(profession);
+  }
+
+
+  // 🧍 Age / Salary / Height
+  ageFrom: string = '';
+  ageTo: string = '';
+  salaryFrom: string = '';
+  salaryTo: string = '';
+  heightFrom: string = '';
+  heightTo: string = '';
+
+
+  heightOptions: string[] = [
+    '5.0','5.1','5.2','5.3','5.4','5.5',
+    '5.6','5.7','5.8','5.9','6.0','6.1','6.2'
+  ];
+
+
+  // 🕉️ Castes
+  casteOptions: string[] = ['Bunt', 'Billava', 'Other', 'Any Caste'];
+  selectedCastes: string[] = [];
+
+
+  toggleCaste(caste: string) {
+    const index = this.selectedCastes.indexOf(caste);
+    index === -1
+      ? this.selectedCastes.push(caste)
+      : this.selectedCastes.splice(index, 1);
+  }
+
+
+  isCasteSelected(caste: string): boolean {
+    return this.selectedCastes.includes(caste);
+  }
+
+
+  // 🚀 SUBMIT (CREATE EXPECTATION)
+  onSubmit() {
+
+
+    const payload = {
+      userId: this.userId,
+
+
+      ageFrom: this.ageFrom || null,
+      ageTo: this.ageTo || null,
+      salaryFrom: this.salaryFrom || null,
+      salaryTo: this.salaryTo || null,
+      heightFrom: this.heightFrom || null,
+      heightTo: this.heightTo || null,
+
+
+      maritalStatus: this.selectedMaritalStatus.join(','),
+      expectedLanguages: this.expectedLanguages.join(','),
+      regions: this.selectedRegions.join(','),
+      professions: this.selectedProfessions.join(','),
+      castes: this.selectedCastes.join(','),
+
+
+      opinion: this.opinion
+    };
+
+
+    console.log('📦 Sending to backend:', payload);
+
+
+    this.http.post<any>(this.apiUrl, payload).subscribe({
+      next: (res) => {
+        console.log('✅ Saved Successfully');
+        console.log('🆔 Expectation ID:', res.expectationID);
+        this.router.navigate(['/upload-photos']);
+      },
+      error: (err: HttpErrorResponse) => {
+        console.error('❌ Status:', err.status);
+        console.error('❌ Error:', err.error);
+      }
+    });
+  }
+
+
+  // 🔙 Navigation
+  goBack() {
+    this.router.navigate(['/astrological-information']);
+  }
+
+
+  saveAndContinue() {
+    //this.router.navigate(['/upload-photos']);
+  }
+}
+
+
+
+
+
+
+10-Chapter ➜ Upload-Photos 
+🌸Html 
+<div class="upload-photo-container">
+  <h2>Upload Photo and get better Matches</h2>
+
+
+
+
+  <div class="content-wrapper">
+    <!--⬅️ LEFT SIDE -->
+<div class="left-section">
+  <h2 class="section-title">Upload Your Photos</h2>
+  <p class="upload-note">
+  <h3 class="upload-note">
+  You must upload a minimum of <strong>2</strong> photos and a maximum of <strong>6</strong> photos.
+</h3>
+
+
+
+
+
+
+
+
+  <div class="photo-grid">
+    <div
+      class="photo-upload-box"
+      *ngFor="let photo of photos; let i = index"
+    >
+      <div class="photo-placeholder">
+        <!-- Preview -->
+        <img
+          *ngIf="photo.preview; else placeholder"
+          [src]="photo.preview"
+          alt="Uploaded Photo"
+        />
+
+
+        <!-- Placeholder -->
+        <ng-template #placeholder>
+          <img src="assets/upload.jpg" alt="Upload Placeholder" />
+        </ng-template>
+
+
+        <!-- Hidden File Input -->
+        <input
+          type="file"
+          accept="image/*"
+          hidden
+          #fileInput
+          (change)="onFileSelected($event, i)"
+
+
+        />
+
+
+        <!-- Camera Button -->
+        <button
+          type="button"
+          class="upload-btn"
+          (click)="fileInput.click()"
+        >
+          📷
+        </button>
+
+
+        <!-- Remove Button -->
+        <button
+          *ngIf="photo.file"
+          type="button"
+          class="remove-btn"
+          (click)="removePhoto(i)"
+        >
+          ✖
+        </button>
+      </div>
+
+
+      <p class="photo-label">
+          {{ i === 0 ? 'Profile Photo' : 'Option ' + i }}
+      </p>
+
+
+    </div>
+  </div>
+
+
+ <!-- Upload Action Buttons -->
+<div class="upload-actions">
+  <button
+    class="btn-primary"
+    (click)="uploadPhoto()"
+    [disabled]="isUploading"
+  >
+    Save & Upload Photos
+  </button>
+</div>
+
+
+<!-- Upload count -->
+<p class="upload-count">
+  📊 You have uploaded <strong>{{ uploadedPhotoCount }}</strong> of {{ totalPhotos }} photos
+</p>
+
+
+<!-- Upload Progress Bar (LEFT SIDE, BELOW PARAGRAPH) -->
+<div class="upload-progress-wrapper">
+  <div class="upload-progress-bar">
+    <div
+      class="upload-progress-fill"
+      [style.width.%]="uploadProgress">
+    </div>
+  </div>
+</div>
+
+
+</div>
+    <!-- RIGHT SIDE -->
+    <div class="right-section">
+      <!-- Guidelines Section -->
+      <div class="photo-guidelines">
+        <h3>Photo Guidelines</h3>
+        <div class="guideline-list">
+          <div class="guideline allowed">
+            <img src="assets/closeup.jpg" alt="Close up" />
+            <p>✔ Close up</p>
+          </div>
+          <div class="guideline allowed">
+            <img src="assets/halfview.jpg" alt="Half view" />
+            <p>✔ Half view</p>
+          </div>
+          <div class="guideline allowed">
+            <img src="assets/fullview.jpg" alt="Full view" />
+            <p>✔ Full view</p>
+          </div>
+          <div class="guideline not-allowed">
+            <img src="assets/sideview.jpg" alt="Side face" />
+            <p>❌ Side face</p>
+          </div>
+          <div class="guideline not-allowed">
+            <img src="assets/group.jpg" alt="Group" />
+            <p>❌ Group</p>
+          </div>
+          <div class="guideline not-allowed">
+            <img src="assets/unclear.jpg" alt="Unclear" />
+            <p>❌ Unclear</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Do's & Don'ts -->
+      <div class="photo-dos">
+        <h3>Know More</h3>
+        <div class="dos-donts">
+          <div class="dos">
+            <h4>✅ Do’s</h4>
+            <ul>
+              <li>Upload a recent photo (within 6 months).</li>
+              <li>Ensure your face is clearly visible with good lighting.</li>
+              <li>Prefer a simple background (no distractions).</li>
+              <li>Wear neat and presentable attire.</li>
+            </ul>
+          </div>
+          <div class="donts">
+            <h4>❌ Don’ts</h4>
+            <ul>
+              <li>Don’t upload group or side-face photos.</li>
+              <li>Avoid blurry or unclear pictures.</li>
+              <li>Don’t use filters or celebrity images.</li>
+              <li>Avoid inappropriate clothing or poses.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Buttons -->
+<div class="button-row">
+  <button (click)="goBack()" class="back-btn">⬅️ Back</button>
+  <button (click)="uploadPhoto()" class="submit-btn">
+  Save & Continue ➡️
+</button>
+
+
+  <button (click)="skipAndContinue()" class="skip-btn">Skip & Continue ➡️</button>
+</div>
+
+
+</div>
+    </div>
+  </div>
+
+
+ 
+
+
+
+
+
+
+🌸CSS 
+/* ================================
+   📦 PAGE CONTAINER
+================================ */
+.upload-photo-container h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-transform: capitalize;
+  text-align: center;
+  color: #2563eb;
+  margin-bottom: 2rem;
+  letter-spacing: 0.4px;
+
+
+
+
+.upload-note {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #444;
+}
+
+
+
+
+  /* Premium look */
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #f8f9ff 100%
+  );
+  border-radius: 18px;
+
+
+  /* Soft elevation */
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.05);
+
+
+  /* Smooth feel */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* Slight lift on hover */
+.upload-photo-container:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.12),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+
+
+.content-wrapper {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+
+/* ================================
+   ⬅️ LEFT SECTION (WIDER)
+================================ */
+.left-section {
+  flex: 2.2;                  /* ⬅️ makes left side wider */
+  max-width: 600px;
+}
+
+
+.section-title {
+  text-align: left;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+
+/* ================================
+   📸 PHOTO GRID
+================================ */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* ✅ 2 per row */
+  gap: 1.2rem;
+}
+
+
+/* Each upload box */
+.photo-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+
+/* Image holder */
+.photo-placeholder {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+
+/* Image preview / placeholder */
+.photo-placeholder img {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px dashed #ccc;
+  background: #f9f9f9;
+}
+
+
+/* Profile photo highlight */
+.photo-upload-box:first-child img {
+  border: 2px solid #4826cf;
+}
+
+
+/* Camera button */
+.upload-btn {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: #4826cf;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+
+/* Remove button */
+.remove-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: #ff4d4f;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+/* Label under image */
+.photo-label {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+
+/* Upload button */
+.upload-actions {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+
+
+/* ================================
+   ➡️ RIGHT SECTION
+================================ */
+.right-section {
+  flex: 1.3;
+  text-align: left;
+}
+
+
+/* Guidelines grid */
+.guideline-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+
+.guideline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+.guideline img {
+  width: 100%;
+  height: 220px;              /* keep your current height */
+  object-fit: cover;
+  border-radius: 14px;
+  background: #f3f3f3;
+}
+
+
+/* Close up */
+.guideline-list .guideline:nth-child(1) img {
+  object-position: center;
+    height:285px;
+}
+
+
+/* Half view – slight zoom out */
+.guideline-list .guideline:nth-child(2) img {
+  object-position: 50% 18%;
+    height:285px;
+}
+
+
+/* FULL VIEW – show full body (zoom out) */
+/* FULL VIEW – sharp & zoomed out */
+.guideline-list .guideline:nth-child(3) img {
+  object-fit: cover;
+  object-position: center 70%;
+  height:285px;
+}
+
+
+
+
+
+
+.not-allowed img {
+  filter: brightness(90%) contrast(95%);
+}
+
+
+
+
+/* ================================
+   🔘 BUTTON ROW
+================================ */
+.button-row {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+/* ================================
+   🌈 MAIN BUTTON STYLES
+================================ */
+.submit-btn,
+.skip-btn,
+.back-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: 12px 28px;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 5px 15px rgba(0, 120, 212, 0.25);
+  transform: translateY(0);
+}
+
+
+/* ✅ Submit Button */
+.submit-btn {
+  background: linear-gradient(135deg, #00b894, #2ecc71);
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #1dd1a1, #10ac84);
+  box-shadow: 0 10px 25px rgba(0, 184, 148, 0.5);
+  transform: translateY(-3px) scale(1.1);
+}
+
+
+.submit-btn:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+
+/* 🔹 Back Button */
+.back-btn {
+  width: 180px !important;
+  padding: 10px 20px;
+  font-size: 15px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+
+.back-btn:hover {
+  background: linear-gradient(135deg, #de7f53, #ff9f43);
+  box-shadow: 0 10px 25px rgba(255, 159, 67, 0.4);
+  transform: translateY(-2px);
+}
+
+
+/* 🌼 Skip Button */
+.skip-btn {
+  background: linear-gradient(135deg, #f4b400, #ffe082);
+  color: #000;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+
+
+.skip-btn:hover {
+  background: linear-gradient(135deg, #ffd54f, #fff176);
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(244, 180, 0, 0.4);
+}
+
+
+.skip-btn:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+
+/* ✨ Shine Effect */
+.submit-btn::after,
+.back-btn::after,
+.skip-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease-in-out;
+}
+
+
+.submit-btn:hover::after,
+.back-btn:hover::after,
+.skip-btn:hover::after {
+  left: 100%;
+}
+
+
+/* Upload Action Section */
+.upload-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+
+/* Primary Upload Button */
+.btn-primary {
+  background: linear-gradient(135deg, #e91e63, #ff4081);
+  color: #ffffff;
+  border: none;
+  padding: 14px 34px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(233, 30, 99, 0.3);
+  transition: all 0.3s ease;
+}
+
+
+/* Hover Effect */
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(233, 30, 99, 0.45);
+}
+
+
+/* Active Click */
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(233, 30, 99, 0.35);
+}
+
+
+/* Disabled State */
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .btn-primary {
+    width: 100%;
+    padding: 14px 0;
+    font-size: 15px;
+  }
+}
+.upload-progress {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fff7e6;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+
+.upload-progress-wrapper {
+  margin-top: 18px;
+  text-align: left;
+}
+
+
+.upload-progress-text {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+
+.upload-progress-bar {
+  width: 100%;
+  height: 30px;
+  background: #e6e6e6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+
+.upload-progress-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #4826cf, #6f52ff);
+  transition: width 0.4s ease;
+  border-radius: 6px;
+}
+
+
+/* ================================
+   📱 RESPONSIVE
+================================ */
+@media (max-width: 1024px) {
+  .content-wrapper {
+    flex-direction: column;
+  }
+
+
+  .photo-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+
+  .button-row {
+    flex-direction: column;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .photo-placeholder {
+    width: 120px;
+    height: 120px;
+  }
+}
+🌸TS
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { UploadPhotosService } from '../../services/upload-photos.service';
+
+
+@Component({
+  selector: 'app-upload-photos',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './upload-photos.component.html',
+  styleUrls: ['./upload-photos.component.css']
+})
+export class UploadPhotosComponent {
+
+
+  // 🔢 CONFIG
+  minPhotos = 2;
+  maxPhotos = 6;
+
+
+  // 🖼 Photo slots
+  photos: Array<{ file: File | null; preview: string | null }> = [];
+
+
+  isUploading = false;
+
+
+  // 🔐 TEMP TEST USER ID (must exist in DB)
+  userId: number = 14;
+
+
+  constructor(
+    private router: Router,
+    private uploadPhotosService: UploadPhotosService
+  ) {
+    // Create fixed slots (6)
+    this.photos = Array.from({ length: this.maxPhotos }, () => ({
+      file: null,
+      preview: null
+    }));
+  }
+
+
+  // 📊 Count uploaded photos
+  get uploadedPhotoCount(): number {
+    return this.photos.filter(p => p.file !== null).length;
+  }
+
+
+  get totalPhotos(): number {
+    return this.maxPhotos;
+  }
+
+
+  get uploadProgress(): number {
+    return (this.uploadedPhotoCount / this.totalPhotos) * 100;
+  }
+
+
+  // 📸 File selection
+  onFileSelected(event: Event, index: number): void {
+    const input = event.target as HTMLInputElement;
+    if (!input.files || input.files.length === 0) return;
+
+
+    const file = input.files[0];
+
+
+    // Validate type
+    if (!file.type.startsWith('image/')) {
+      alert('Only image files are allowed');
+      input.value = '';
+      return;
+    }
+
+
+    // Validate size (5MB)
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Image size must be less than 5MB');
+      input.value = '';
+      return;
+    }
+
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      this.photos[index] = {
+        file,
+        preview: reader.result as string
+      };
+    };
+
+
+    reader.readAsDataURL(file);
+    input.value = '';
+  }
+
+
+  // ❌ Remove selected photo
+  removePhoto(index: number): void {
+    this.photos[index] = { file: null, preview: null };
+  }
+
+
+  // ⬆️ Upload photos to API
+  uploadPhoto(): void {
+    if (this.isUploading) return;
+
+
+    if (this.uploadedPhotoCount < this.minPhotos) {
+      alert(`Please upload at least ${this.minPhotos} photos`);
+      return;
+    }
+
+
+    this.isUploading = true;
+
+
+    const formData = new FormData();
+
+
+    // 🔥 MUST MATCH DTO EXACTLY
+    formData.append('UserId', this.userId.toString());
+
+
+    this.photos.forEach(p => {
+      if (p.file) {
+        formData.append('Photos', p.file); // 🔥 EXACT KEY
+      }
+    });
+
+
+    this.uploadPhotosService.uploadPhotos(formData).subscribe({
+      next: () => {
+        this.isUploading = false;
+        alert('Photos uploaded successfully');
+        this.router.navigate(['/verify']);
+      },
+      error: err => {
+        this.isUploading = false;
+        console.error(err);
+        alert('Photo upload failed');
+      }
+    });
+  }
+
+
+  // ⬅️ Navigation
+  goBack(): void {
+    this.router.navigate(['/my-expectations']);
+  }
+
+
+  skipAndContinue(): void {
+    this.router.navigate(['/verify']);
+  }
+}
+11-Chapter ➜ Verify 
+🌸Html 
+<div class="verify-container">
+
+
+  <!-- ========================= -->
+  <!-- Aadhaar Verification -->
+  <!-- ========================= -->
+  <div class="verify-section">
+    <div class="card">
+
+
+      <!-- LEFT -->
+      <div class="card-left">
+        <img src="assets/idcard.jpg" alt="Verification" />
+        <p class="trusted">
+          IDENTITY VERIFICATION
+          <small>Secure & Confidential</small>
+        </p>
+      </div>
+
+
+      <!-- RIGHT -->
+      <div class="card-right">
+
+
+        <h2>Verify Your Profile</h2>
+        <p class="note">
+          Enter details exactly as per your Aadhaar card.
+        </p>
+
+
+        <!-- Aadhaar Number -->
+        <input
+          type="text"
+          class="input-box"
+          placeholder="Aadhaar Number (12 digits)"
+          maxlength="12"
+          [(ngModel)]="aadhaarNumber"
+        />
+
+
+        <!-- Aadhaar Linked Mobile -->
+        <input
+          type="text"
+          class="input-box"
+          placeholder="Mobile number linked with Aadhaar"
+          maxlength="10"
+          [(ngModel)]="aadhaarMobile"
+        />
+
+
+        <!-- Full Name -->
+        <input
+          type="text"
+          class="input-box"
+          placeholder="Full name as per Aadhaar"
+          [(ngModel)]="fullName"
+        />
+
+
+        <!-- Declaration -->
+        <label class="declaration">
+          <input
+            type="checkbox"
+            [(ngModel)]="declarationAccepted"
+          />
+          I confirm that the above details belong to me and match my Aadhaar
+          record.
+        </label>
+
+
+        <button
+          class="btn primary-btn"
+          (click)="submitVerification()"
+        >
+          Submit for Verification
+        </button>
+
+
+        <!-- Status -->
+        <p *ngIf="submitted" class="success">
+          ✅ Details submitted for verification
+        </p>
+
+
+        <p class="note">
+          🔒 Your Aadhaar details are encrypted and not stored permanently.
+        </p>
+
+
+        <p class="note">
+          ⏱ Verification usually takes up to 24 hours.
+        </p>
+
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================= -->
+  <!-- Navigation -->
+  <!-- ========================= -->
+  <!-- Buttons -->
+<div class="button-row">
+    <button (click)="goBack()" class="back-btn">⬅️ Back</button>
+    <button
+  type="button"
+  class="submit-btn"
+  (click)="submitVerification()"
+>
+  Save & Continue ➡️
+</button>
+
+
+     <button (click)="skipAndContinue()" class="skip-btn">Skip & Continue ➡️</button>
+</div>
+
+
+</div>
+🌸CSS 
+/* =========================
+   PAGE CONTAINER
+========================= */
+.verify-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+
+/* =========================
+   SECTION
+========================= */
+.verify-section {
+  width: 100%;
+}
+
+
+/* =========================
+   CARD
+========================= */
+.card {
+  display: flex;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+
+/* =========================
+   LEFT SIDE
+========================= */
+.card-left {
+  width: 35%;
+  background: linear-gradient(135deg, #f54e77, #ff8a65);
+  color: #fff;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+
+.card-left img {
+  width: 160px;
+  margin-bottom: 18px;
+}
+
+
+.trusted {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+
+.trusted small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+
+/* =========================
+   RIGHT SIDE
+========================= */
+.card-right {
+  width: 65%;
+  padding: 35px 40px;
+}
+
+
+.card-right h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+
+.card-right p {
+  margin-bottom: 12px;
+}
+
+
+/* =========================
+   INPUTS
+========================= */
+.input-box {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+
+
+.input-box:focus {
+  outline: none;
+  border-color: #f54e77;
+  box-shadow: 0 0 0 2px rgba(245, 78, 119, 0.15);
+}
+
+
+/* =========================
+   DECLARATION
+========================= */
+.declaration {
+  display: block;
+  margin: 15px 0 20px;
+  font-size: 14px;
+  color: #444;
+}
+
+
+.declaration input {
+  margin-right: 8px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+
+/* Primary action */
+.primary-btn {
+  background: #f54e77;
+}
+
+
+.primary-btn:hover {
+  background: #e5446d;
+}
+
+
+/* Disabled */
+.btn:disabled {
+  background: #cfcfcf;
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   STATUS / NOTE
+========================= */
+.note {
+  font-size: 13px;
+  color: #666;
+}
+
+
+.success {
+  margin-top: 10px;
+  color: #2e7d32;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ================================
+   🔘 BUTTON ROW
+================================ */
+.button-row {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+/* ================================
+   🌈 MAIN BUTTON STYLES
+================================ */
+.submit-btn,
+.skip-btn,
+.back-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 20px;
+  padding: 12px 28px;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  transition: all 0.5s ease-in-out;
+  box-shadow: 0 5px 15px rgba(0, 120, 212, 0.25);
+  transform: translateY(0);
+}
+
+
+/* ✅ Submit Button */
+.submit-btn {
+  background: linear-gradient(135deg, #00b894, #2ecc71);
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #1dd1a1, #10ac84);
+  box-shadow: 0 10px 25px rgba(0, 184, 148, 0.5);
+  transform: translateY(-3px) scale(1.1);
+}
+
+
+.submit-btn:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+
+/* 🔹 Back Button */
+.back-btn {
+  width: 180px !important;
+  padding: 10px 20px;
+  font-size: 15px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+
+.back-btn:hover {
+  background: linear-gradient(135deg, #de7f53, #ff9f43);
+  box-shadow: 0 10px 25px rgba(255, 159, 67, 0.4);
+  transform: translateY(-2px);
+}
+
+
+/* 🌼 Skip Button */
+.skip-btn {
+  background: linear-gradient(135deg, #f4b400, #ffe082);
+  color: #000;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 10px 20px;
+}
+
+
+.skip-btn:hover {
+  background: linear-gradient(135deg, #ffd54f, #fff176);
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 8px 20px rgba(244, 180, 0, 0.4);
+}
+
+
+.skip-btn:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+
+/* ✨ Shine Effect */
+.submit-btn::after,
+.back-btn::after,
+.skip-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease-in-out;
+}
+
+
+.submit-btn:hover::after,
+.back-btn:hover::after,
+.skip-btn:hover::after {
+  left: 100%;
+}
+
+
+/* Upload Action Section */
+.upload-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+
+/* Primary Upload Button */
+.btn-primary {
+  background: linear-gradient(135deg, #e91e63, #ff4081);
+  color: #ffffff;
+  border: none;
+  padding: 14px 34px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(233, 30, 99, 0.3);
+  transition: all 0.3s ease;
+}
+
+
+/* Hover Effect */
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(233, 30, 99, 0.45);
+}
+
+
+/* Active Click */
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(233, 30, 99, 0.35);
+}
+
+
+/* Disabled State */
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.7;
+}
+
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column;
+  }
+
+
+  .card-left,
+  .card-right {
+    width: 100%;
+  }
+
+
+  .card-left img {
+    width: 130px;
+  }
+
+
+  .button-group {
+    flex-direction: column;
+  }
+}
+
+
+🌸TS
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { VerifyService } from '../../services/verify.service';
+
+
+@Component({
+  selector: 'app-verify-number-profile',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './verify-number-profile.component.html',
+  styleUrls: ['./verify-number-profile.component.css']
+})
+export class VerifyNumberProfileComponent {
+
+
+  // 🔹 User (test any active ID here)
+  userId: number = 1;
+
+
+  aadhaarNumber: string = '';
+  aadhaarMobile: string = '';
+  fullName: string = '';
+  declarationAccepted: boolean = false;
+
+
+  submitted: boolean = false;
+  verificationResult: any;
+
+
+  constructor(
+    private router: Router,
+    private verifyService: VerifyService
+  ) {}
+
+
+  // =========================
+  // TEST PARTICULAR USER ID
+  // =========================
+  testUserId(): void {
+    this.verifyService.getByUserId(this.userId).subscribe({
+      next: (res: any) => {
+
+
+        console.log('Verification found:', res);
+        this.verificationResult = res;
+      },
+      error: () => {
+        alert('No verification found for User ID: ' + this.userId);
+        this.verificationResult = null;
+      }
+    });
+  }
+
+
+  // =========================
+  // Save & Continue
+  // =========================
+  submitVerification(): void {
+
+
+  console.log('🔥 submitVerification() triggered');
+
+
+  if (!this.aadhaarNumber || this.aadhaarNumber.length !== 12) {
+    alert('Please enter a valid 12-digit Aadhaar number');
+    return;
+  }
+
+
+  if (!this.aadhaarMobile || this.aadhaarMobile.length !== 10) {
+    alert('Please enter a valid Aadhaar-linked mobile number');
+    return;
+  }
+
+
+  if (!this.fullName) {
+    alert('Please enter full name as per Aadhaar');
+    return;
+  }
+
+
+  if (!this.declarationAccepted) {
+    alert('Please accept the declaration');
+    return;
+  }
+
+
+  const payload = {
+    userId: this.userId,
+    aadhaarNumber: this.aadhaarNumber,
+    mobileNumber: this.aadhaarMobile,
+    fullName: this.fullName,
+    declarationAccepted: this.declarationAccepted
+  };
+
+
+  console.log('📤 Payload being sent:', payload);
+
+
+  this.verifyService.create(payload).subscribe({
+    next: (res) => {
+      console.log('✅ API Response:', res);
+      this.submitted = true;
+
+
+      // navigation paused intentionally
+      // this.router.navigate(['/congratulations']);
+    },
+    error: (err) => {
+      console.error('❌ API Error:', err);
+    }
+  });
+}
+
+
+  // =========================
+  // Helpers
+  // =========================
+  maskAadhaar(aadhaar: string): string {
+    return '**** **** ' + aadhaar.slice(-4);
+  }
+
+
+  maskMobile(mobile: string): string {
+    return '******' + mobile.slice(-4);
+  }
+
+
+  goBack(): void {
+    this.router.navigate(['/upload-photos']);
+  }
+
+
+  skipAndContinue(): void {
+    this.router.navigate(['/congratulations']);
+  }
+}
+12-Chapter ➜ Payments 
+🌸Html 
+<div class="payment-container">
+  <h1>UPI Payment</h1>
+  <p class="subtitle">
+    Secure your profile by completing the UPI payment below.
+  </p>
+
+
+  <div class="payment-content">
+    <!-- LEFT SECTION -->
+    <div class="upi-section">
+      <div class="method-box">
+        <!-- UPI ID -->
+        <label>Your UPI ID</label>
+        <input
+          type="text"
+          value="yourupi@bank"
+          class="upi-input"
+          readonly
+        />
+
+
+        <!-- QR CODE -->
+        <p class="scan-text">Scan this UPI QR code to pay</p>
+
+
+        <div class="qr-box">
+          <img
+            src="assets/QRcode.jpeg"
+            alt="UPI QR Code"
+            class="upi-qr"
+          />
+          <p class="qr-note">
+            Supports Google Pay, PhonePe, Paytm & all UPI apps
+          </p>
+        </div>
+
+
+        <!-- TRANSACTION ID -->
+        <label>Transaction ID (UTR)</label>
+        <input
+          type="text"
+          placeholder="Enter UPI Transaction ID"
+          [(ngModel)]="transactionId"
+          class="txn-input"
+        />
+        <small class="hint">
+          You can find the Transaction ID in your UPI app after payment.
+        </small>
+
+
+        <!-- INFO -->
+        <div class="payment-info">
+          <p>✔ Complete payment using the QR code</p>
+          <p>✔ Enter the Transaction ID</p>
+          <p>✔ Click Proceed to verify</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- RIGHT SECTION -->
+    <div class="summary">
+      <h3>Order Summary</h3>
+
+
+      <p>
+        Product:
+        <strong>{{ product }}</strong>
+      </p>
+
+
+      <p>Subtotal: ₹{{ subtotal }}</p>
+      <p>GST ({{ gstPercent }}%): ₹{{ gst }}</p>
+
+
+      <hr />
+
+
+      <p class="total">Total: ₹{{ total }}</p>
+
+
+      <button
+        class="pay-btn"
+        [disabled]="!transactionId"
+        (click)="proceed()"
+      >
+        Proceed to Pay
+      </button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+🌸CSS 
+/* ================= ROOT THEME ================= */
+:root {
+  --primary: #6a11cb;
+  --secondary: #2575fc;
+  --accent: #ff6ec4;
+  --success: #2e7d32;
+  --danger: #d32f2f;
+  --warning: #f9a825;
+  --text-dark: #1f1f1f;
+  --text-light: #6b6b6b;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --blur: blur(14px);
+}
+
+
+/* ================= PAGE ================= */
+.payment-container {
+  position: relative;
+}
+.payment-container h1,
+.payment-container .subtitle {
+  text-align: center;
+}
+
+
+
+
+/* CENTER HEADER AT TOP */
+.payment-title {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 32px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+   background-clip: text;          /* ✅ Standard */
+  -webkit-background-clip: text;  /* ✅ Safari / Chrome */
+
+
+  -webkit-text-fill-color: transparent;
+}
+
+
+.subtitle {
+  text-align: center;
+  margin-top: 0;
+}
+
+
+/* ================= HEADER ================= */
+.payment-container h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--secondary),
+    var(--accent)
+  );
+   background-clip: text;          /* ✅ Standard */
+  -webkit-background-clip: text;  /* ✅ Safari / Chrome */
+
+
+  -webkit-text-fill-color: transparent;
+}
+
+
+.subtitle {
+  text-align: center;
+  color: var(--text-light);
+  margin: 12px 0 40px;
+  font-size: 15px;
+}
+
+
+/* ================= LAYOUT ================= */
+.payment-content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 35px;
+}
+
+
+@media (max-width: 768px) {
+  .payment-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ================= LEFT CARD ================= */
+.method-box {
+  position: relative;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+
+/* Gradient glow */
+.method-box::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 24px;
+  background: linear-gradient(
+    120deg,
+    var(--primary),
+    var(--secondary),
+    var(--accent)
+  );
+  z-index: -1;
+}
+
+
+/* ================= LABELS ================= */
+label {
+  display: block;
+  font-weight: 700;
+  margin: 18px 0 8px;
+  color: var(--text-dark);
+}
+
+
+/* ================= INPUTS ================= */
+.upi-input,
+.txn-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.25s ease;
+}
+
+
+.upi-input:focus,
+.txn-input:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px rgba(37, 117, 252, 0.25);
+  transform: translateY(-1px);
+}
+
+
+/* ================= QR ================= */
+.scan-text {
+  margin: 26px 0 14px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+
+.qr-box {
+  text-align: center;
+  padding: 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffffff, #eef1ff);
+  box-shadow: inset 0 0 0 2px #e1e5ff, 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+
+.upi-qr {
+  width: 230px;
+  max-width: 100%;
+  border-radius: 16px;
+  transition: transform 0.3s ease;
+}
+
+
+.upi-qr:hover {
+  transform: scale(1.05);
+}
+
+
+.qr-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+
+/* ================= HELPER ================= */
+.hint {
+  font-size: 12px;
+  margin-top: 6px;
+  color: var(--text-light);
+}
+
+
+.payment-info {
+  margin-top: 22px;
+  font-size: 14px;
+  background: linear-gradient(135deg, #f5f9ff, #ffffff);
+  padding: 14px;
+  border-radius: 14px;
+  border-left: 5px solid var(--secondary);
+}
+
+
+/* ================= RIGHT CARD ================= */
+.summary {
+  padding: 32px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff, #fff1ff);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+
+.summary h3 {
+  color: var(--primary);
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+
+.summary p {
+  margin: 10px 0;
+  color: var(--text-dark);
+}
+
+
+.summary hr {
+  margin: 20px 0;
+  border: none;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    var(--primary),
+    var(--secondary)
+  );
+}
+
+
+.total {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--secondary);
+}
+
+
+/* ================= BUTTON ================= */
+.pay-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 16px;
+  border-radius: 18px;
+  border: none;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a0d61;
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary),
+    var(--accent)
+  );
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+.pay-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(106, 17, 203, 0.45);
+}
+
+
+.pay-btn:disabled {
+  background: rgb(112, 112, 221);
+  cursor: not-allowed;
+}
+
+
+/* ================= MESSAGES ================= */
+.error {
+  color: var(--danger);
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+
+.success {
+  color: var(--success);
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+🌸TS
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { PaymentService } from '../../services/payment.service';
+
+
+
+
+@Component({
+  selector: 'app-payment',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './payment.component.html',
+  styleUrls: ['./payment.component.css']
+})
+export class PaymentComponent implements OnInit {
+
+
+  testUserId: number = 10; // ✅ TEMP USER ID
+
+
+  readonly upiId: string = 'yourupi@bank';
+  transactionId: string = '';
+
+
+  product: string = 'Profile Verification';
+  subtotal: number = 499;
+  gstPercent: number = 18;
+  gst: number = 0;
+  total: number = 0;
+
+
+  errorMessage = '';
+  successMessage = '';
+  isSubmitting = false;
+
+
+  constructor(private paymentService: PaymentService) {}
+
+
+  ngOnInit(): void {
+    this.calculateTotal();
+  }
+
+
+  calculateTotal(): void {
+    this.gst = Math.round((this.subtotal * this.gstPercent) / 100);
+    this.total = this.subtotal + this.gst;
+  }
+
+
+  isValidTransactionId(): boolean {
+    return /^[a-zA-Z0-9]{10,22}$/.test(this.transactionId.trim());
+  }
+
+
+  proceed(): void {
+    this.errorMessage = '';
+    this.successMessage = '';
+
+
+    if (!this.transactionId) {
+      this.errorMessage = 'Please enter the Transaction ID.';
+      return;
+    }
+
+
+    if (!this.isValidTransactionId()) {
+      this.errorMessage = 'Invalid Transaction ID (UTR).';
+      return;
+    }
+
+
+    const paymentDto = {
+      userId: this.testUserId, // ✅ explicit
+      amount: this.total,
+      paymentMethod: 'UPI',
+      transactionId: this.transactionId.trim()
+    };
+
+
+    console.log('➡️ Sending Payment DTO to API:', paymentDto);
+
+
+    this.isSubmitting = true;
+
+
+    this.paymentService.createPayment(paymentDto).subscribe({
+      next: (res) => {
+        console.log('✅ API Response:', res);
+        this.successMessage = 'Payment submitted successfully.';
+        this.transactionId = '';
+        this.isSubmitting = false;
+      },
+      error: (err) => {
+        console.error('❌ API Error:', err);
+        this.errorMessage = 'Payment failed. Please try again.';
+        this.isSubmitting = false;
+      }
+    });
+  }
+}

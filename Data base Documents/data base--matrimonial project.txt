@@ -1,0 +1,254 @@
+﻿Data base 
+24 - Chapter -Register
+CREATE TABLE [dbo].[Register] (
+    [Id] INT IDENTITY(1,1) PRIMARY KEY,
+    [FullName] NVARCHAR(100) NOT NULL,
+    [Email] NVARCHAR(150) NOT NULL UNIQUE,
+    [Phone] NVARCHAR(15) NOT NULL,
+    [Gender] NVARCHAR(10) NOT NULL,
+    [WorkLocation] NVARCHAR(100) NULL,
+    [Caste] NVARCHAR(100) NULL,
+    [OtherCaste] NVARCHAR(100) NULL,
+    [CreatedDate] DATETIME NOT NULL DEFAULT GETDATE()
+);
+
+
+25- Chapter -EducationCareer
+CREATE TABLE [dbo].[EducationCareer] (
+    [Id] INT IDENTITY(1,1) PRIMARY KEY,
+    [UserId] INT NOT NULL,
+
+
+    [EducationLevel] NVARCHAR(150) NULL,
+    [EducationDetails] NVARCHAR(255) NULL,
+
+
+    [Designation] NVARCHAR(150) NULL,
+    [Organization] NVARCHAR(150) NULL,
+
+
+    [TotalExperience] INT NULL,          -- in years
+    [RelevantExperience] INT NULL,       -- in years
+
+
+    [AnnualIncome] DECIMAL(10,2) NULL,   -- in Lakhs or your preferred unit
+
+
+    [JobLocation] NVARCHAR(150) NULL,
+
+
+    [BusinessName] NVARCHAR(150) NULL,
+    [BusinessType] NVARCHAR(150) NULL,
+    [KeyDesignation] NVARCHAR(150) NULL,
+
+
+    CONSTRAINT [FK_EducationCareer_Register]
+        FOREIGN KEY ([UserId]) REFERENCES [dbo].[Register]([Id])
+        ON DELETE CASCADE
+);
+
+
+
+
+26 - Chapter Family
+CREATE TABLE Family (
+    FamilyID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT NOT NULL,
+
+
+    FatherName NVARCHAR(100) NULL,
+    FatherProfession NVARCHAR(100) NULL,
+    FatherHometown NVARCHAR(100) NULL,
+
+
+    MotherName NVARCHAR(100) NULL,
+    MotherProfession NVARCHAR(100) NULL,
+    MotherHometown NVARCHAR(100) NULL,
+
+
+    CurrentHometown NVARCHAR(100) NULL,
+
+
+    FamilyValue NVARCHAR(50) NULL,
+    FamilyStatus NVARCHAR(50) NULL,
+
+
+    LanguagesKnown NVARCHAR(200) NULL,
+    Siblings NVARCHAR(50) NULL,
+
+
+    CreatedYear INT NULL
+);
+
+
+ALTER TABLE Family
+ADD CONSTRAINT FK_Family_User
+FOREIGN KEY (UserID)
+REFERENCES Users(UserID)
+ON DELETE CASCADE
+
+
+27 - Chapter Life info
+CREATE TABLE Lifestyle (
+    LifestyleID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT NOT NULL,
+
+
+    Height DECIMAL(4,2) NULL,
+    Weight INT NULL,
+
+
+    Diet NVARCHAR(50) NULL,
+    Complexion NVARCHAR(50) NULL,
+    Physique NVARCHAR(50) NULL,
+
+
+    Disability NVARCHAR(50) NULL,
+
+
+    SmokingHabit NVARCHAR(50) NULL,
+    DrinkingHabit NVARCHAR(50) NULL,
+
+
+    Smoke NVARCHAR(10) NULL,
+    Drink NVARCHAR(10) NULL
+);
+
+
+ALTER TABLE Lifestyle
+ADD CONSTRAINT FK_Lifestyle_User
+FOREIGN KEY (UserID)
+REFERENCES Users(UserID)
+ON DELETE CASCADE;
+
+
+
+
+28 - Chapter 
+CREATE TABLE Astrology (
+    AstrologyID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT NOT NULL,
+
+
+    Raasi NVARCHAR(100) NULL,
+    Nakshatra NVARCHAR(100) NULL,
+
+
+    DateOfBirth DATE NULL,
+    TimeOfBirth TIME NULL,
+
+
+    PlaceOfBirth NVARCHAR(100) NULL
+);
+
+
+
+
+ALTER TABLE Astrology
+ADD CONSTRAINT FK_Astrology_User
+FOREIGN KEY (UserID)
+REFERENCES Users(UserID)
+ON DELETE CASCADE;
+29 - Chapter 
+CREATE TABLE Expectation (
+    ExpectationID INT IDENTITY(1,1) PRIMARY KEY,
+    UserID INT NOT NULL,
+
+
+    AgeFrom INT NULL,
+    AgeTo INT NULL,
+
+
+    SalaryFrom DECIMAL(10,2) NULL,
+    SalaryTo DECIMAL(10,2) NULL,
+
+
+    MaritalStatus NVARCHAR(50) NULL,
+    ExpectedLanguages NVARCHAR(200) NULL,
+    Regions NVARCHAR(300) NULL,
+    Professions NVARCHAR(300) NULL,
+    Castes NVARCHAR(100) NULL,
+
+
+    HeightFrom DECIMAL(4,2) NULL
+);
+
+
+
+
+ALTER TABLE Expectation
+ADD CONSTRAINT FK_Expectation_User
+FOREIGN KEY (UserID)
+REFERENCES Users(UserID)
+ON DELETE CASCADE;
+30 - Chapter 
+
+
+CREATE TABLE Verification (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL,
+
+
+    AadhaarNumber NVARCHAR(20) NOT NULL,
+    MobileNumber NVARCHAR(15) NOT NULL,
+    FullName NVARCHAR(100) NOT NULL,
+
+
+    DeclarationAccepted BIT NOT NULL DEFAULT 0,
+    VerificationStatus NVARCHAR(50) NOT NULL DEFAULT 'Pending',
+
+
+    CreatedAt DATETIME2 NOT NULL DEFAULT GETDATE()
+);
+
+
+ALTER TABLE Verification
+ADD CONSTRAINT FK_Verification_User
+FOREIGN KEY (UserId)
+REFERENCES Users(UserID)
+ON DELETE CASCADE;
+
+
+23 - Chapter 
+CREATE TABLE Payment (
+    PaymentId INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL,
+
+
+    Amount DECIMAL(10,2) NOT NULL,
+    PaymentMethod NVARCHAR(50) NOT NULL,
+    TransactionId NVARCHAR(100) NOT NULL,
+
+
+    PaymentStatus NVARCHAR(50) NOT NULL DEFAULT 'Pending',
+    CreatedAt DATETIME2 NOT NULL DEFAULT GETDATE()
+);
+
+
+
+
+
+
+ALTER TABLE Payment
+ADD CONSTRAINT FK_Payment_User
+FOREIGN KEY (UserId)
+REFERENCES Users(UserID)
+ON DELETE CASCADE;
+
+
+24 - Chapter 
+
+
+24 - Chapter 
+
+
+24 - Chapter 
+
+
+24 - Chapter 
+
+
+24 - Chapter 
+
+
+24 - Chapter

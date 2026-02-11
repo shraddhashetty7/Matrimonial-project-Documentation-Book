@@ -1,0 +1,754 @@
+﻿B-Part - Back end 
+13 - Chapter Service
+14 - Chapter Basics
+              ➡️Program.cs
+              ➡️AppDbContext
+              ➡️appsetting.com
+              ➡️wwwroot
+15 - Chapter Register  🌸Dto 🌸Entity 🌸Controller
+16 - Chapter Education-career 🌸Dto 🌸Entity 🌸Controller
+17 - Chapter Family-information 🌸Dto 🌸Entity 🌸Controller
+➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖
+18 - Chapter Life style 🌸Dto 🌸Entity 🌸Controller
+19 - Chapter Astrology 🌸Dto 🌸Entity 🌸Controller
+20 - Chapter My-expectation 🌸Dto 🌸Entity 🌸Controller
+21 - Chapter payment 🌸Dto 🌸Entity 🌸Controller
+22 - Chapter Uploads 🌸Dto 🌸Entity 🌸Controller
+23 - Chapter Verify 🌸Dto 🌸Entity 🌸Controller
+24 - Chapter Payments 🌸Dto 🌸Entity 🌸Controller
+
+
+➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖➖
+
+
+13 - Chapter Service
+14 - Chapter Basics
+              ➡️Program.cs
+              ➡️AppDbContext
+              ➡️appsetting.com
+              ➡️wwwroot
+
+
+17 - Chapter Family-information 🌸Dto 🌸Entity 🌸Controller
+18 - Chapter Life style 🌸Dto 🌸Entity 🌸Controller
+
+
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class RegisterService {
+
+
+ private apiUrl = 'https://localhost:7011/api/NextStep/register';
+
+
+
+
+  constructor(private http: HttpClient) {}
+
+
+  // CREATE
+  create(model: any) {
+    return this.http.post(this.apiUrl, model);
+  }
+
+
+  // READ ALL
+  getAll() {
+    return this.http.get(this.apiUrl);
+  }
+
+
+  // READ BY ID
+  getById(id: number) {
+    return this.http.get(`${this.apiUrl}/${id}`);
+  }
+
+
+  // UPDATE
+  update(id: number, model: any) {
+    return this.http.put(`${this.apiUrl}/${id}`, model);
+  }
+
+
+  // DELETE
+  delete(id: number) {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
+}
+
+
+
+
+
+
+export class EducationCareerService {
+
+
+ private apiUrl = 'https://localhost:7011/api/EducationCareer';
+
+
+
+
+
+
+export class EducationCareerService {
+
+
+ private apiUrl = 'https://localhost:7011/api/EducationCareer';
+
+
+
+
+export class FamilyInformationService {
+
+
+  private apiUrl = 'https://localhost:7011/api/FamilyInfo';
+
+
+
+
+export class LifestyleService {
+
+
+  private apiUrl = 'https://localhost:7011/api/Lifestyle';
+
+
+
+
+export class AstrologyService {
+
+
+  private apiUrl = 'https://localhost:7011/api/AstrologyInfo';
+
+
+
+
+export class ExpectationsService {
+
+
+  private apiUrl = 'https://localhost:7011/api/Expectations';
+
+
+
+
+export class PaymentService {
+
+
+  private apiUrl = 'https://localhost:7011/api/Payment';
+
+
+
+
+export class VerifyService {
+
+
+  private apiUrl = 'https://localhost:7011/api/Verify';
+14 - Chapter Basics
+              ➡️Program.cs
+              ➡️AppDbContext
+              ➡️appsetting.com
+              ➡️wwwroot
+➡️Program.cs
+using MatrimonyAPI.Data;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Http.Features;
+
+
+var builder = WebApplication.CreateBuilder(args);
+
+
+// ✅ Limit request size (SECURE)
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = 10 * 1024 * 1024; // 10MB
+});
+
+
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 10 * 1024 * 1024;
+});
+
+
+// ✅ DbContext
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+);
+
+
+// ✅ CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
+
+
+// Services
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+
+var app = builder.Build();
+
+
+// Swagger
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+
+// Pipeline
+app.UseHttpsRedirection();
+app.UseStaticFiles();            // ⭐ REQUIRED
+app.UseCors("AllowAngular");
+app.UseAuthorization();
+
+
+app.MapControllers();
+app.Run();
+              
+➡️AppDbContext
+using MatrimonyAPI.Models;
+using MatrimonyAPI.Models.Entities;
+using Microsoft.EntityFrameworkCore;
+
+
+
+
+namespace MatrimonyAPI.Data
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        {
+        }
+
+
+        // 🔹 1. Basic Registration
+        public DbSet<Register> Register { get; set; }
+
+
+        // 🔹 2. Education + Career
+        public DbSet<EducationCareer> EducationCareer { get; set; }
+
+
+        // 🔹 3. Family Information
+        public DbSet<FamilyInfo> FamilyInfos { get; set; } = null!;
+
+
+        // 🔹 4. Sibling Information
+        public DbSet<Sibling> Siblings { get; set; } = null!;    
+
+
+        // 🔹 5. Lifestyle Information
+        public DbSet<LifestyleInfo> LifestyleInfo { get; set; }
+
+
+        // 🔹 6. Astrology Information
+        public DbSet<AstrologyInfo> AstrologyInfo { get; set; }
+
+
+        // 🔹 7. Expectations
+        public DbSet<Expectations> Expectations { get; set; }
+
+
+        // 🔹 8. Photos Upload
+        public DbSet<UploadPhotos> UploadPhotos { get; set; }
+
+
+        // 🔹 9. Verification
+        public DbSet<Verify> Verifications { get; set; }
+
+
+        // 🔹 10. Payment Information
+        public DbSet<Payment> Payments { get; set; }
+
+
+    }
+}
+              
+➡️appsetting.com
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=SHRADDHA\\SQLEXPRESS01;Database=MatrimonyDB;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}
+              
+➡️wwwroot
+15 - Chapter Register  🌸Dto 🌸Entity 🌸Controller
+🌸Dto [Register.Dto]
+using System.ComponentModel.DataAnnotations;
+
+
+public class RegisterDto
+{
+    [Required]
+    public string FullName { get; set; } = null!;
+
+
+    [Required, EmailAddress]
+    public string Email { get; set; } = null!;
+
+
+    [Required, RegularExpression(@"^[0-9]{10}$")]
+    public string Phone { get; set; } = null!;
+
+
+    [Required]
+    public string Gender { get; set; } = null!;
+
+
+    [Required]
+    public string WorkLocation { get; set; } = null!;
+
+
+    [Required]
+    public string Caste { get; set; } = null!;
+
+
+    public string? OtherCaste { get; set; }
+}
+ 
+🌸Entity [Register.cs]
+public class Register
+{
+    public int Id { get; set; }
+
+
+    public string FullName { get; set; } = null!;
+    public string Email { get; set; } = null!;
+    public string Phone { get; set; } = null!;
+    public string WorkLocation { get; set; } = null!;
+    public string Gender { get; set; } = null!;
+    public string? Caste { get; set; }
+    public string? OtherCaste { get; set; }
+
+
+    public DateTime CreatedDate { get; set; } = DateTime.UtcNow;
+}
+ 
+🌸Controller
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models.DTOs;
+using MatrimonyAPI.Models.Entities;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class NextStepController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+        private readonly ILogger<NextStepController> _logger;
+
+
+        public NextStepController(AppDbContext context, ILogger<NextStepController> logger)
+        {
+            _context = context;
+            _logger = logger;
+        }
+
+
+        // ✅ POST: api/NextStep/register
+        [HttpPost("register")]
+        public async Task<IActionResult> Create([FromBody] RegisterDto dto)
+        {
+            // 1️⃣ Basic DTO validation
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+
+            // 2️⃣ Business rule validation for caste logic
+            if (dto.Caste == "Other" && string.IsNullOrWhiteSpace(dto.OtherCaste))
+                return BadRequest("Please specify your caste when 'Other' is selected.");
+
+
+            if (dto.Caste != "Other" && !string.IsNullOrWhiteSpace(dto.OtherCaste))
+                return BadRequest("Other caste should only be provided when caste is 'Other'.");
+
+
+            try
+            {
+                var entity = new Register
+                {
+                    FullName = dto.FullName.Trim(),
+                    Email = dto.Email.Trim(),
+                    Phone = dto.Phone.Trim(),
+                    Gender = dto.Gender,
+                    WorkLocation = dto.WorkLocation.Trim(),
+                    Caste = dto.Caste,
+                    OtherCaste = dto.Caste == "Other" ? dto.OtherCaste!.Trim() : null,
+                    CreatedDate = DateTime.UtcNow
+                };
+
+
+                _context.Register.Add(entity);
+                await _context.SaveChangesAsync();
+
+
+                return Ok(new
+                {
+                    message = "Registration saved successfully",
+                    id = entity.Id
+                });
+            }
+            catch (DbUpdateException dbEx)
+            {
+                _logger.LogError(dbEx, "Database error while saving registration");
+
+
+                var errorMessage = dbEx.InnerException?.Message ?? dbEx.Message;
+                return StatusCode(500, $"SQL ERROR: {errorMessage}");
+            }
+
+
+            catch (Exception ex)
+            {
+                return StatusCode(500, $"DB ERROR: {ex.InnerException?.Message ?? ex.Message}");
+            }
+
+
+        }
+
+
+        // ✅ GET: api/NextStep/5
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var record = await _context.Register.FindAsync(id);
+
+
+            if (record == null)
+                return NotFound("Record not found.");
+
+
+            return Ok(record);
+        }
+    }
+}
+
+
+
+
+
+
+
+
+16 - Chapter Education-career 
+🌸Dto
+ 
+🌸Entity 
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+
+namespace MatrimonyAPI.Models
+{
+    [Table("EducationCareer")]
+    public class EducationCareer
+    {
+        [Key]
+        public int Id { get; set; }
+
+
+        [Required]
+        public int UserId { get; set; }
+
+
+        // 🎓 Education
+        public string? EducationLevel { get; set; }
+        public string? EducationDetails { get; set; }
+
+
+        // 💼 Job
+        public string? Designation { get; set; }
+        public string? Organization { get; set; }
+
+
+        public int? TotalExperience { get; set; }
+        public int? RelevantExperience { get; set; }
+        public int? AnnualIncome { get; set; }
+
+
+        public string? JobLocation { get; set; }
+
+
+        // 🏢 Business
+        public string? BusinessName { get; set; }
+        public string? BusinessType { get; set; }
+        public string? KeyDesignation { get; set; }
+
+
+        // 🔗 Navigation (OPTIONAL)
+        [ForeignKey(nameof(UserId))]
+        public Register? Register { get; set; }
+    }
+}
+
+
+🌸Controller
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class EducationCareerController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+
+
+        public EducationCareerController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+
+        // ✅ CREATE (POST)
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] EducationCareer model)
+        {
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+
+            var exists = await _context.EducationCareer
+                .AnyAsync(x => x.UserId == model.UserId);
+
+
+            if (exists)
+                return Conflict("Education & Career already exists for this user");
+
+
+            _context.EducationCareer.Add(model);
+            await _context.SaveChangesAsync();
+
+
+            return Ok(model);
+        }
+
+
+        // ✅ GET BY USER
+        [HttpGet("by-user/{userId}")]
+        public async Task<IActionResult> GetByUser(int userId)
+        {
+            var data = await _context.EducationCareer
+                .FirstOrDefaultAsync(x => x.UserId == userId);
+
+
+            if (data == null)
+                return NotFound("Education & Career not found");
+
+
+            return Ok(data);
+        }
+
+
+        // ✅ UPDATE
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] EducationCareer model)
+        {
+            if (id != model.Id)
+                return BadRequest("ID mismatch");
+
+
+            var existing = await _context.EducationCareer.FindAsync(id);
+            if (existing == null)
+                return NotFound();
+
+
+            // 🎓 Education
+            existing.EducationLevel = model.EducationLevel;
+            existing.EducationDetails = model.EducationDetails;
+
+
+            // 💼 Job
+            existing.Designation = model.Designation;
+            existing.Organization = model.Organization;
+            existing.TotalExperience = model.TotalExperience;
+            existing.RelevantExperience = model.RelevantExperience;
+            existing.AnnualIncome = model.AnnualIncome;
+            existing.JobLocation = model.JobLocation;
+
+
+            // 🏢 Business
+            existing.BusinessName = model.BusinessName;
+            existing.BusinessType = model.BusinessType;
+            existing.KeyDesignation = model.KeyDesignation;
+
+
+            await _context.SaveChangesAsync();
+            return Ok(existing);
+        }
+
+
+        // ✅ DELETE
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var data = await _context.EducationCareer.FindAsync(id);
+            if (data == null)
+                return NotFound();
+
+
+            _context.EducationCareer.Remove(data);
+            await _context.SaveChangesAsync();
+
+
+            return Ok("Deleted successfully");
+        }
+    }
+}
+17 - Chapter Family-information 🌸Dto 
+🌸Entity 
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+
+namespace MatrimonyAPI.Models
+{
+    [Table("FamilyInfo")]
+    public class FamilyInfo
+    {
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int FamilyID { get; set; }
+
+
+        [Required]
+        public int UserID { get; set; }
+
+
+        [Required]
+        [StringLength(100)]
+        public string FatherName { get; set; } = string.Empty;
+
+
+        [Required]
+        [StringLength(100)]
+        public string FatherHometown { get; set; } = string.Empty;
+
+
+        [Required]
+        [StringLength(100)]
+        public string FatherProfession { get; set; } = string.Empty;
+
+
+        [Required]
+        [StringLength(100)]
+        public string MotherName { get; set; } = string.Empty;
+
+
+        [Required]
+        [StringLength(100)]
+        public string MotherHometown { get; set; } = string.Empty;
+
+
+        [Required]
+        [StringLength(100)]
+        public string MotherProfession { get; set; } = string.Empty;
+
+
+        [Required]
+        [StringLength(100)]
+        public string CurrentHometown { get; set; } = string.Empty;
+
+
+        [Required]
+        public string LanguagesKnown { get; set; } = string.Empty;
+
+
+        [Required]
+        [StringLength(50)]
+        public string FamilyValue { get; set; } = string.Empty;
+
+
+        [Required]
+        [StringLength(50)]
+        public string FamilyStatus { get; set; } = string.Empty;
+
+
+        // Navigation property
+        public List<Sibling> Siblings { get; set; } = new List<Sibling>();
+    }
+}
+🌸Controller
+using MatrimonyAPI.Data;
+using MatrimonyAPI.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
+
+
+namespace MatrimonyAPI.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class FamilyInfoController : ControllerBase
+    {
+        private readonly AppDbContext _context;
+        public FamilyInfoController(AppDbContext context) => _context = context;
+
+
+        [HttpPost]
+        public async Task<IActionResult> CreateFamilyInfo(FamilyInfo model)
+        {
+            _context.FamilyInfos.Add(model);
+            await _context.SaveChangesAsync();
+
+
+            // Assign FamilyID to each sibling
+            foreach (var sibling in model.Siblings)
+            {
+                sibling.FamilyID = model.FamilyID;
+            }
+
+
+            await _context.SaveChangesAsync();
+
+
+            return Ok(model);
+        }
+
+
+
+
+        [HttpGet("{userId}")]
+        public async Task<IActionResult> GetFamilyInfo(int userId)
+        {
+            var familyInfo = await _context.FamilyInfos
+                .Include(f => f.Siblings)
+                .FirstOrDefaultAsync(f => f.UserID == userId);
+
+
+            if (familyInfo == null) return NotFound();
+            return Ok(familyInfo);
+        }
+    }
+}
